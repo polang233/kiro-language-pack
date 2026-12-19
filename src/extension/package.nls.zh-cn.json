@@ -1,0 +1,9 @@
+{
+  "category": "语言包",
+  "select": "选择显示语言",
+  "settings": "打开语言包设置",
+  "auto": "沿用编辑器当前的显示语言。",
+  "localized": "翻译编辑器和 Kiro 面板。",
+  "english": "使用内置英文，保留语言包。",
+  "description": "选择语言后请重启 Kiro。如果使用了额外的程序补丁，请以相同的语言重新运行安装器。要还原补丁，请运行 `npx @polang233/kiro-language-pack@latest restore`。"
+}

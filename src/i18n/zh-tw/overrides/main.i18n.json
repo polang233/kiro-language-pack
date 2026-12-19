@@ -2,10 +2,11 @@
   "version": "1.0.0",
   "contents": {
     "vs/platform/agentHost/common/agentHostEnablementService": {
-      "chat.defaultToCopilotHarness": "啟用後，新的編輯器與面板對話預設使用智慧體主機的 Copilot CLI，而非本機執行環境。需要啟用 `#{0}#`。"
+      "chat.defaultToCopilotHarness": "當啟用該功能時，新的編輯器和麵板聊天會話將預設使用智慧體 SDK，而不是本地工具集。",
+      "chatAgentHostConfigurationTitle": "聊天智慧體主機"
     },
     "vs/platform/dialogs/electron-browser/dialog": {
-      "aboutDetail": "版本：{0}\nVSCode 版本：{1}\n提交：{2}\n日期：{3}\nKiro Agent：{4}\nElectron：{5}\nChromium：{6}\nNode.js：{7}\nV8：{8}\n作業系統：{9}"
+      "aboutDetail": "版本: {0}\nVS Code 版本: {1}\n提交: {2}\n日期: {3}\nKiro Agent: {4}\nElectron: {5}\nChromium: {6}\nNode.js: {7}\nV8: {8}\n@github/copilot: {9}\n@github/copilot-sdk: {10}\n作業系統: {11}"
     },
     "vs/platform/extensionManagement/common/abstractExtensionManagementService": {
       "notFoundCompatibleDependency": "無法安裝擴充套件「{0}」，因為它與目前版本的 {1} 不相容（版本 {2}，VSCode 版本 {3}）。"
@@ -14,23 +15,23 @@
       "aboutDetail": "版本：{0}\nVSCode 版本：{1}\n提交：{2}\n日期：{3}\n瀏覽器：{4}"
     },
     "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution": {
-      "agents.voice.voice": "助理朗讀回覆時使用的聲音。在語音模式連線期間變更此設定會立即生效。"
+      "agents.voice.voice": "這是助手在大聲朗讀回覆時所使用的聲音。當語音模式處於開啟狀態時，更改此聲音會立即生效。如需自定義語音模式的設定和行為方式，請參考[語音模式說明](command:{0})。"
     },
     "vs/workbench/contrib/chat/browser/actions/chatAccessibilityHelp": {
-      "chat.vscodePet": "輸入 /vscode-pet 可顯示或隱藏輸入框上方的 VS Code 寵物。可水平拖曳調整位置，或按 Tab 聚焦後使用左右方向鍵移動。按 Enter 或空白鍵與它互動。"
+      "chat.vscodePet": "輸入 /vscode-pet，以顯示或隱藏位於輸入框上方的 VS Code 專屬圖示 「Blobby」。 在處於活動狀態的任何編輯視窗或「智慧體」介面中，都會出現一個寵物角色。 可以用滑鼠將物品在聊天視窗中拖動，然後釋放滑鼠以將其放下。或者，也可以將物品朝任意方向滑動，從而讓物品隨著手勢移動，之後再由重力將其拉下。 在釋放拖動操作後，指標的碰撞行為會被忽略半秒鐘。 之後，當寵物下落時，將指標移動到寵物的上方，這樣就能讓寵物向上彈起。指標的移動方向以及寵物與指標接觸的位置，都會影響到寵物的彈跳效果。 橫向和向上的移動並不會開始計算反彈次數。 在寵物軌道旁邊，有一個計數器。當寵物落地後，這個計數器會持續跳動，並且會保持這種狀態長達五秒鐘。或者，直到下一個寵物做出反應或互動為止。 如果至少有二十次彈跳，那么就會觸發彩紙的發射效果，除非啟用了減速運動功能。 如果它掉到了輸入點的外面，那么底部會出現「消失效果」，而頂部則會出現「重新出現效果」。之後，它會自動回到輸入點處。 當指標在寵物的左右兩側之間快速移動時，會讓寵物感到頭暈。 使用鍵盤時，先使用 Tab 鍵將焦點集中在寵物上，然後使用左右箭頭鍵讓寵物在螢幕上跳躍移動，直到它到達螢幕的邊緣為止。 按住 Shift 鍵，同時使用左或右箭頭鍵來將其向牆壁方向投擲；當物體在空中時，按下 Enter 或 Space 鍵可以將其向上彈回。 快速交替使用那些未經修改的箭頭，以此來製造眩暈感。 當該按鈕處於閒置狀態時，請按「Enter」或「Space」鍵來與其進行互動。 當某項成就被解鎖時，寵物角色會持續 10 秒顯示金色的星星。在這段時間內啟用寵物角色，就可以檢視相關的成就了。 開啟其上下文選單{0} 例如，使用 Shift+F10 鍵。然後，使用上下箭頭鍵來選擇 「Achievements」、「Go on the Run」、「Come Back」、「Grow」、「Shrink」、「Reset Size」 或 「Change Color」。最後，按下 Enter 鍵以啟用所選選項。 「Grow and Shrink」功能會以 20% 為步長來調整大小。而「Reset Size」功能則可以將大小恢復到預設狀態。 寵物的位置、大小以及顏色這些資訊是共享的，無論使用者處於哪個聊天視窗中，這些資訊都會被保留下來，即使重新啟動裝置後也是如此。"
     },
     "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostPromptCacheNotification": {
-      "promptCacheExpiration.description": "下一則提示的費用會增加。建議開始新對話。"
+      "promptCacheExpiration.description": "下一個提示將會增加成本。建議開始一個新的聊天會話吧。[瞭解更多]({0})"
     },
     "vs/workbench/contrib/chat/browser/chat.shared.contribution": {
-      "chat.plugins.extraMarketplaces": "企業管理的額外外掛程式市集，與 {0} 合併使用。",
-      "dictation.experimental.llmCleanup": "實驗性功能：口述時定期調整已確定的文字，完成後透過小型語言模型恢復標點、大小寫、段落與清單。需要啟用 Copilot；轉寫文字會傳送給語言模型進行整理。沒有可用模型時保留原始轉寫文字。"
+      "chat.plugins.extraMarketplaces": "由企業管理的額外外掛市場。與 {0} 相連。某個外掛的 `autoUpdate` 值會覆蓋來自該市場的外掛的 {1} 設定。",
+      "dictation.experimental.llmCleanup": "實驗階段：當聽寫任務結束時，最終的轉錄文字會被送入一個小型的語言模型中，以恢復標點符號、大寫字母的使用、段落劃分以及列表的排列順序。此操作需要啟用 Copilot 功能；轉錄文字會被髮送給語言模型進行處理。如果無法使用該模型，則系統會返回原始的轉錄文字。"
     },
     "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart": {
       "chat.turnChanges.viewAllAccessible": "檢視所有檔案變更，新增 {0} 行，刪除 {1} 行"
     },
     "vs/workbench/contrib/chat/electron-browser/toggleRemoteConnectionsActionViewItem": {
-      "tunnelHost.hover.idle": "允許存取遠端工作階段"
+      "tunnelHost.hover.idle": "允許來自其他計算機的連線和 {0}"
     },
     "vs/workbench/services/extensionManagement/electron-browser/remoteExtensionManagementService": {
       "notFoundCompatibleDependency": "無法安裝擴充套件「{0}」，因為它與目前版本的 {1} 不相容（版本 {2}，VSCode 版本 {3}）。"
@@ -38,6 +39,96 @@
     "vs/workbench/contrib/remoteTunnel/electron-browser/remoteTunnel.contribution": {
       "initialize.progress.title": "[正在尋找遠端通道](command:{0})",
       "progress.turnOn.final": "現在可以隨時透過安全通道 [{0}](command:{4}) 存取這部電腦。若要從其他電腦連線，請使用產生的 [{1}]({2}) 連結，或使用桌面版或網頁版的 [{6}]({7}) 擴充套件。可以透過 VS Code 的「帳戶」功能表[設定](command:{3})或[關閉](command:{5})此存取。"
+    },
+    "vs/platform/agentHost/common/agentHostSchema": {
+      "agentHost.config.codexAgentEnabled.title": "Codex 智慧體",
+      "agentHost.config.httpProxy.title": "HTTP 代理",
+      "agentHost.sessionConfig.mode.autopilot": "自動模式"
+    },
+    "vs/platform/agentHost/common/agentMerge": {
+      "agentMerge.config.enabled": "智慧體合併"
+    },
+    "vs/platform/agentHost/common/autoModeTiers": {
+      "autoModeTier.fusionHigh": "高",
+      "autoModeTier.fusionStandard": "標準"
+    },
+    "vs/platform/agentHost/common/changesetUri": {
+      "agentMergeChangeset.label": "智慧體合併"
+    },
+    "vs/platform/agentHost/common/reasoningEffort": {
+      "reasoningEffort.ultra": "極高"
+    },
+    "vs/platform/agentHost/node/codex/codexAgent": {
+      "codex.sessionConfig.personality.pragmatic": "務實"
+    },
+    "vs/platform/environment/node/argv": {
+      "experimentalApis": "為擴充套件啟用提議中的 API。可傳入一個或多個擴充套件 ID，分別啟用。"
+    },
+    "vs/workbench/browser/actions/quickAccessActions": {
+      "quickOpenWithModes": "快速開啟"
+    },
+    "vs/workbench/contrib/chat/browser/actions/chatActions": {
+      "interactiveSession.focusTodosView.label": "在待辦事項和輸入框之間切換焦點"
+    },
+    "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationListWidget": {
+      "agent": "智慧體"
+    },
+    "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationWelcomePagePromptLaunchers": {
+      "customizationMarketplace": "擴充套件市場"
+    },
+    "vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheExplorerView": {
+      "chatDebug.cache.filterAgentsLabel": "智慧體",
+      "chatDebug.cache.requestShape.toolSearchRequest": "tool_search_output 請求"
+    },
+    "vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedDocumentEntry": {
+      "default": "聊天編輯"
+    },
+    "vs/workbench/contrib/chat/browser/chatProgressConfiguration": {
+      "chat.progressAnimation.draw.label": "繪製"
+    },
+    "vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxSessionConfig": {
+      "cloudSandbox.autopilot": "自動模式"
+    },
+    "vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl": {
+      "chatPluginsWhen": "條件"
+    },
+    "vs/workbench/contrib/chat/common/promptSyntax/computeAutomaticInstructions": {
+      "debugDetail.noPattern": "沒有 applyTo 模式"
+    },
+    "vs/workbench/contrib/chat/electron-browser/actions/exportAgentTracesDb": {
+      "exportAgentTracesDB.label": "匯出智慧體主機跟蹤資料庫…"
+    },
+    "vs/workbench/contrib/debug/browser/linkDetector": {
+      "fileLinkWithPath": "按住 Ctrl 並單擊以{0}\n{1}",
+      "fileLinkWithPathMac": "按住 Cmd 並單擊以{0}\n{1}"
+    },
+    "vs/workbench/contrib/debug/common/loadedScriptsPicker": {
+      "moveFocusedView.selectView": "按名稱搜尋已載入的指令碼"
+    },
+    "vs/workbench/contrib/extensions/browser/extensionEditor": {
+      "Marketplace Info": "擴充套件市場"
+    },
+    "vs/workbench/contrib/extensions/browser/extensionsWorkbenchService": {
+      "disallowed extensions": "部分擴充套件已被配置禁止，因此已停用。",
+      "disallowed extensions by policy": "系統管理員禁止使用部分擴充套件，這些擴充套件已停用。"
+    },
+    "vs/workbench/contrib/mcp/browser/mcpServerEditor": {
+      "Marketplace Info": "擴充套件市場"
+    },
+    "vs/workbench/contrib/notebook/browser/notebookAccessibilityProvider": {
+      "notebookTreeAriaLabel": "筆記本"
+    },
+    "vs/workbench/contrib/preferences/browser/settingsLayout": {
+      "proxy": "代理"
+    },
+    "vs/workbench/contrib/preferences/browser/settingsSearchMenu": {
+      "extSettingsSearch": "擴充套件 ID…"
+    },
+    "vs/workbench/contrib/search/browser/replaceService": {
+      "fileReplaceChanges": "{0} ↔ {1}（替換預覽）"
+    },
+    "vs/workbench/services/userDataSync/browser/userDataSyncWorkbenchService": {
+      "no authentication providers": "沒有可用的身份驗證提供程式，無法啟用設定同步。"
     }
   }
 }

@@ -219,7 +219,7 @@
       "sessionFiles.toggle": "切换其他文件"
     },
     "vs/sessions/contrib/changes/browser/sessionsChangesAccessibilityHelp": {
-      "sessionsChanges.diffView": "文件差异可并排或内联显示。使用“切换差异视图”命令可在两者之间切换{0}。",
+      "sessionsChanges.diffView": "在编辑器的标题区域中的“更多操作”菜单中，选择“内联”、“并排”或“自动布局”。使用“切换首选差异视图”命令可以在内联布局和自动布局之间切换{0}。",
       "sessionsChanges.sessionFiles": "“其他文件”列出本会话中在工作区外创建、编辑或删除的文件，例如主目录中的配置文件。这些文件不属于工作区，不会被提交。",
       "sessionsChanges.sessionFilesToggle": "“其他文件”标题是一个按钮。按 Enter 或空格可折叠或展开列表。展开后，用方向键浏览文件，按 Enter 打开：已创建或已删除的文件会在编辑器中打开，已编辑的文件会与会话开始前的内容进行差异比较。"
     },

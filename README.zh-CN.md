@@ -1,6 +1,6 @@
 # Kiro Language Pack
 
-Kiro 中文语言包，支持简体中文和繁体中文，覆盖编辑器、会话、设置、规格与指引界面。
+Kiro IDE 语言包，支持简体中文、繁體中文、日本語和 한국어，覆盖编辑器、会话、设置、规格与指引界面。
 
 [English](https://github.com/polang233/kiro-language-pack/blob/main/README.en.md)
 
@@ -14,9 +14,24 @@ Kiro 中文语言包，支持简体中文和繁体中文，覆盖编辑器、会
   <a href="https://github.com/polang233/kiro-language-pack/releases/latest"><img alt="当前版本" src="https://img.shields.io/github/v/release/polang233/kiro-language-pack?label=version&color=1f6feb" /></a>
 </p>
 
-| 安装前 · English | 安装后 · 简体中文 |
-| --- | --- |
-| ![英文](https://raw.githubusercontent.com/polang233/kiro-language-pack/main/docs/images/before-en.png) | ![简体中文](https://raw.githubusercontent.com/polang233/kiro-language-pack/main/docs/images/after-zh-cn.png) |
+在 Kiro 扩展中搜索 **Kiro Language Pack**，认准作者 **polang233**。要翻译聊天输入框、模型选项和沙盒状态等内嵌界面，可以继续使用下方的命令行安装器。
+
+| English | 简体中文 | 繁體中文 | 日本語 | 한국어 |
+| --- | --- | --- | --- | --- |
+| New Session | 新建会话 | 新建會話 | 新しいセッション | 새 세션 |
+| Artifacts | 产物 | 產物 | 成果物 | 결과물 |
+| Select Model | 选择模型 | 選擇模型 | モデルを選択 | 모델 선택 |
+| Default | 默认 | 預設 | 既定 | 기본값 |
+| Quick Spec | 快速规格 | 快速規格 | クイック仕様 | 빠른 사양 |
+| Give Feedback | 提供反馈 | 提供意見 | フィードバックを送信 | 피드백 보내기 |
+
+模型名称和用量数值保持原样。比如 `Experimental preview of DeepSeek V3.2` 会显示为「DeepSeek V3.2 实验预览版」，`0.25x Credit` 显示为「0.25 倍额度」。
+
+## 选择安装方式
+
+- **只装扩展**可以翻译菜单、会话列表、设置、规格和指引等界面。安装步骤见下方「扩展安装」。
+- **命令行安装**包含扩展，并修改本地程序文件，进一步翻译聊天、钩子、记忆、代码审查和工作流等界面。先用 `preview` 查看路径和改动。额外翻译按脚本内容校验，文件不匹配时可能保留英文。
+- 使用过补丁后，改语言请重新运行对应的安装命令。只切换扩展语言不会改变补丁。使用 `restore` 还原程序文件后，可在编辑器中另行切换语言或卸载扩展。
 
 ## 命令行安装
 
@@ -31,6 +46,8 @@ npx @polang233/kiro-language-pack@latest
 ```bash
 npx @polang233/kiro-language-pack@latest --locale=zh-cn
 npx @polang233/kiro-language-pack@latest --locale=zh-tw
+npx @polang233/kiro-language-pack@latest --locale=ja
+npx @polang233/kiro-language-pack@latest --locale=ko
 npx @polang233/kiro-language-pack@latest --dir="安装目录"
 ```
 
@@ -40,7 +57,7 @@ npx @polang233/kiro-language-pack@latest --dir="安装目录"
 | `status` | 查看状态 |
 | `restore` | 只恢复程序文件 |
 
-系统语言为 TW/HK/MO 或 zh-Hant 时自动选 `zh-tw`，其他选 `zh-cn`。可用 `--locale` 指定。`--dir` 指向含 `resources/app` 的安装目录，macOS 为 `Kiro.app/Contents`。
+日语和韩语系统分别自动选 `ja` 和 `ko`，TW/HK/MO 或 zh-Hant 选 `zh-tw`，其他选 `zh-cn`。可用 `--locale` 指定。`--dir` 指向含 `resources/app` 的安装目录，macOS 为 `Kiro.app/Contents`。
 
 安装后重新打开 Kiro；应用更新后重跑安装命令。扩展和显示语言可在应用内切换，`restore` 不会卸载扩展或重置显示语言。
 
@@ -54,13 +71,13 @@ node bin/cli.mjs preview --locale=zh-tw
 
 ## 扩展安装
 
-1. 卸载其他语言包，避免与官方 VS Code 中文包冲突。
+1. 先移除为同一语言提供编辑器翻译的其他语言包，避免冲突。
 2. 在扩展中搜索 **Kiro Language Pack** 或 **汉化**，也可从 [GitHub Releases](https://github.com/polang233/kiro-language-pack/releases) 下载 VSIX，通过 **Extensions: Install from VSIX…** 安装。
-3. 命令面板运行 **Language Pack: Select Display Language**，选简体或繁体，完全退出 Kiro 后重新打开。
+3. 命令面板运行 **Language Pack: Select Display Language**，选择简体中文、繁體中文、日本語或 한국어，完全退出 Kiro 后重新打开。
 
-扩展 id 保持 `polang233.kiro-language-pack`。也可用设置 `kiroLanguagePack.language` 选择 `auto`、`zh-cn`、`zh-tw` 或 `en`，切换后重启。仅安装扩展时，部分写死在程序里的英文需要命令行安装才能翻译。
+扩展 id 保持 `polang233.kiro-language-pack`。也可用设置 `kiroLanguagePack.language` 选择 `auto`、`zh-cn`、`zh-tw`、`ja`、`ko` 或 `en`，切换后重启。仅安装扩展时，部分写死在程序里的英文需要命令行安装才能翻译。
 
-当前译文对应 Kiro **1.4.154**（Code OSS 1.131.0）。新增或未覆盖的文案会显示英文。界面语言不影响 AI 回复语言，可通过 `.kiro/steering/language.md` 指定回复语言。
+部分译文使用本地机器翻译辅助生成，欢迎通过 Issue 提供截图、操作路径和建议译法。当前译文对应 Kiro **1.7.61**（Code OSS 1.145.0）。新增或未覆盖的文案会显示英文。界面语言不影响 AI 回复语言，可通过 `.kiro/steering/language.md` 指定回复语言。
 
 ## 开发与许可
 

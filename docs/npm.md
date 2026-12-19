@@ -31,7 +31,7 @@ node bin/cli.mjs status
 npx --yes --package="./dist/polang233-kiro-language-pack-1.2.3.tgz" kiro-language-pack preview
 ```
 
-源码入口与 npx 使用相同参数：默认 `install`，也支持 `install/preview/status/restore`、`--locale=zh-cn/zh-tw` 和 `--dir="路径"`。实际安装前退出应用；联调安装与恢复时使用隔离 fixture。系统语言含 TW/HK/MO 或 zh-Hant 时选 `zh-tw`，其余选 `zh-cn`。
+源码入口与 npx 使用相同参数：默认 `install`，也支持 `install/preview/status/restore`、`--locale=zh-cn/zh-tw/ja/ko` 和 `--dir="路径"`。实际安装前退出应用；联调安装与恢复时使用隔离 fixture。日语和韩语系统分别选择 `ja` 和 `ko`，系统语言含 TW/HK/MO 或 zh-Hant 时选 `zh-tw`，其余选 `zh-cn`。
 
 | 命令 | 职责 |
 | --- | --- |
@@ -71,3 +71,7 @@ npm 首发已完成。该包已配置 GitHub Actions 可信发布，仓库变量
 发布工作流会在 Windows、macOS、Linux 自动运行 `npm run test:published`。也可在本地手动运行。它分别最多等待约 6 分钟，确认 registry 元数据和 npx 的 `latest` 都指向当前版本；npx 查询会重新验证缓存。该检查从官方 registry 下载并核对完整性，在仓库外安装实际 tarball，再用官方 npx 入口按包名运行默认安装、手动简繁体切换和恢复。它验证本机系统语言，也通过隔离的系统查询模拟 TW/HK/MO/Hant/CN/英文及明确字形优先级；不会修改电脑语言或真实应用。`--dir` 使用带空格的临时安装目录。
 
 npm 刚接收发布时，版本元数据可能暂未传到所有查询入口。首次 npx 版本探测遇到 `ETARGET` 时会等待重试；后续安装、切换和恢复的错误仍立即失败。
+
+## 内嵌界面翻译
+
+在未应用补丁的 Kiro 上运行 `npm run index:bundles`。脚本使用 Acorn 解析界面节点，生成 `src/i18n/bundle-index.json` 和供审阅的 `reports/bundle-strings.json`。核对场景并补齐每种语言补丁的 `ui` 字典。短词只在脚本摘要和原文位置同时匹配时写入。请勿将命令 ID、工具参数、模型提示词或用于判断操作结果的按钮返回值加入界面替换范围。

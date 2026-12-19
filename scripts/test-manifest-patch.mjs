@@ -6,8 +6,8 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { p } from './lib/util.mjs';
 
-test('autonomy tooltips keep the HTML structure and attributes in both locales', () => {
-  for (const locale of ['zh-cn', 'zh-tw']) {
+test('autonomy tooltips keep the HTML structure and attributes in all locales', () => {
+  for (const locale of ['zh-cn', 'zh-tw', 'ja', 'ko']) {
     const dictionary = JSON.parse(fs.readFileSync(p('src', 'i18n', locale, 'patch', 'kiro.kiroAgent.json'), 'utf8'));
     const html = Object.entries(dictionary.webview).filter(([key]) => key.startsWith('<'));
     assert.equal(html.length, 3);

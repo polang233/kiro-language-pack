@@ -1,0 +1,18 @@
+{
+  "Display language set to {0}. Restart Kiro to apply it. The language pack stays installed; switch again anytime without reinstalling.": "表示言語を {0} に設定しました。適用するには Kiro を再起動してください。言語パックを再インストールせずにいつでも切り替えられます。",
+  "{0} Quit and start Kiro again.": "{0} Kiro を終了して再起動してください。",
+  "Restart now": "今すぐ再起動",
+  "Later": "後で",
+  "The display language is already {0}.": "表示言語はすでに {0} です。",
+  "Could not write {0}: {1}. Run \"Configure Display Language\" from the Command Palette instead.": "{0} に書き込めませんでした: {1}。コマンド パレットから「表示言語を構成する」を実行してください。",
+  "Kiro Language Pack": "Kiro 言語パック",
+  "Switch language only — does not uninstall the pack. Restart required.": "表示言語だけを変更します。言語パックは削除されません。再起動が必要です。",
+  "Applies workbench and Kiro UI. The pack stays installed — switch languages anytime without reinstalling.": "エディターと Kiro の画面に適用します。再インストールせずにいつでも言語を変更できます。",
+  "Built-in English. Menus, Settings, session list and other Kiro panels all return to English. The pack stays installed — pick a language again later, no reinstall.": "組み込みの英語に戻します。メニュー、設定、セッション一覧などが英語になります。再インストールは不要です。",
+  "current": "現在",
+  "Show in Extensions": "拡張機能で表示",
+  "Do not ask again": "今後は確認しない",
+  "{0} also provides the workbench translations for a language this pack covers. Only one of them can win, and which one is not stable across restarts. Uninstall the other pack.": "{0} にも同じ言語の翻訳が含まれています。再起動のたびに使用される翻訳が変わる場合があります。もう一方の言語パックをアンインストールしてください。",
+  "Kiro Language Pack is installed ({0}), but the display language is still {1}.": "Kiro 言語パック ({0}) はインストール済みですが、表示言語はまだ {1} です。",
+  "Select language": "言語を選択"
+}

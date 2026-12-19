@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/platform/agentHost/common/agentHostSchema": {
+      "agentHost.sessionConfig.mode.autopilot": "자동 모드"
+    },
+    "vs/platform/agentHost/common/reasoningEffort": {
+      "reasoningEffort.ultra": "매우 높음"
+    },
+    "vs/platform/agentHost/common/sandboxConfigSchema": {
+      "agentHost.config.sandbox.title": "에이전트 샌드박스"
+    },
+    "vs/platform/agentHost/node/codex/codexAgent": {
+      "codex.sessionConfig.webSearchMode": "웹 검색"
+    },
+    "vs/platform/agentHost/node/copilot/copilotToolDisplay": {
+      "toolName.webSearch": "웹 검색"
+    },
+    "vs/platform/agentHost/node/shared/worktreeIsolation": {
+      "agentHost.sessionConfig.worktreeIncludeFiles": "작업 트리에 포함할 파일"
+    },
+    "vs/sessions/electron-browser/parts/titlebarPart": {
+      "agentsWindowTitle": "에이전트"
+    },
+    "vs/workbench/browser/actions/quickAccessActions": {
+      "quickOpenWithModes": "빠른 열기"
+    },
+    "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostCustomizationMarketplaceInstallProvider": {
+      "agentHost.customizationInstall.skillFilesModified": "\n\n설치된 파일이 수정되었습니다. 이 검토 후 파일이 변경되면 SDK가 삭제를 거부합니다."
+    },
+    "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler": {
+      "agentHost.sideChatLabel": "사이드 채팅"
+    },
+    "vs/workbench/contrib/chat/browser/aiCustomization/customizationMigrationCategories": {
+      "promptMigrationCardLabel": "프롬프트 파일 마이그레이션"
+    },
+    "vs/workbench/contrib/chat/browser/aiCustomization/embeddedAgentPluginDetail": {
+      "pluginDetailMarketplace": "마켓플레이스"
+    },
+    "vs/workbench/contrib/chat/browser/chatDebug/chatDebugOverviewView": {
+      "chatDebug.location.notebook": "노트북"
+    },
+    "vs/workbench/contrib/chat/browser/chatDebug/chatDebugWireLogView": {
+      "chatDebug.wireLog.inbound": "에이전트 호스트 → VS Code"
+    },
+    "vs/workbench/contrib/chat/browser/chatPetColors": {
+      "chatPet.color.black": "검정"
+    },
+    "vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxSessionConfig": {
+      "cloudSandbox.autopilot": "자동 모드"
+    },
+    "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatThinkingContentPart": {
+      "chat.working.fun.2": "스플라인을 연결하는 중"
+    },
+    "vs/workbench/contrib/chat/browser/widget/chatListRenderer": {
+      "usedAgent": "[[(제외하고 다시 실행)]]"
+    },
+    "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerCard": {
+      "models.speed.fast": "빠름"
+    },
+    "vs/workbench/contrib/comments/browser/commentThreadHeader": {
+      "label.collapse": "접기"
+    },
+    "vs/workbench/contrib/debug/browser/breakpointEditorContribution": {
+      "logPoint": "로그 지점"
+    },
+    "vs/workbench/contrib/debug/browser/linkDetector": {
+      "fileLinkWithPath": "Ctrl 키를 누른 채 클릭하여 {0}\n{1}",
+      "fileLinkWithPathMac": "Cmd 키를 누른 채 클릭하여 {0}\n{1}"
+    },
+    "vs/workbench/contrib/debug/common/loadedScriptsPicker": {
+      "moveFocusedView.selectView": "로드된 스크립트를 이름으로 검색"
+    },
+    "vs/workbench/contrib/extensions/browser/extensionsWorkbenchService": {
+      "disallowed extensions": "구성에서 허용하지 않은 일부 확장이 비활성화되었습니다.",
+      "disallowed extensions by policy": "시스템 관리자가 허용하지 않은 일부 확장이 비활성화되었습니다."
+    },
+    "vs/workbench/contrib/format/browser/formatActionsMultiple": {
+      "nullFormatterDescription": "없음"
+    },
+    "vs/workbench/contrib/notebook/browser/controller/coreActions": {
+      "notebookActions.category": "노트북"
+    },
+    "vs/workbench/contrib/notebook/browser/notebook.contribution": {
+      "notebookConfigurationTitle": "노트북"
+    },
+    "vs/workbench/contrib/notebook/browser/notebookAccessibilityProvider": {
+      "notebookTreeAriaLabel": "노트북"
+    },
+    "vs/workbench/contrib/notebook/browser/services/notebookLoggingServiceImpl": {
+      "renderChannelName": "노트북"
+    },
+    "vs/workbench/contrib/preferences/browser/settingsLayout": {
+      "notebook": "노트북"
+    },
+    "vs/workbench/contrib/terminal/common/terminalStrings": {
+      "splitTerminal.short": "분할"
+    },
+    "vs/workbench/contrib/themes/browser/themes.contribution": {
+      "noIconThemeLabel": "없음"
+    },
+    "vs/workbench/contrib/welcomeViews/common/newFile.contribution": {
+      "notebook": "노트북"
+    }
+  }
+}

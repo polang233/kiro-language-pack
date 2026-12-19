@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "package": {
+      "config.markdown-mermaid.maxHeight.markdownDescription": "图表的最大高度必须以 CSS 格式表示，例如 `80vh` 或 `400px`。如果希望图表根据内容自动调整大小，则可以留空这部分数值。在 Markdown 编辑器中，像素值只能限制图表的初始高度；图表的实际大小仍然可以超过这个限制。"
+    }
+  }
+}

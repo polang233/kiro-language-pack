@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "package": {
+      "config.defaultCloneDirectory": "Gitリポジトリをクローンする際のデフォルトの場所です。また、このマシンがGitHub環境として共有されている場合、remoteクライアントによってクローンされたリポジトリのルートフォルダとしても使用されます。ただし、chat.agentHost.defaultCloneDirectoryが設定されていない場合はそうではありません。Remoteからのクローンされたファイルは<root>/<owner>/<repository>というパスに保存されます。",
+      "config.worktreeIncludeFiles": "新しいワークツリーを作成する際に含まれるファイルやフォルダーについて、`.gitignore`の構文を使用してパターンを設定します。パターンに合致し、かつGitによって無視されるファイルやフォルダーのみが、新しく作成されたワークツリーにコピーされます。`.gitignore`にリストされているファイルやフォルダーは、その条件に合致するため、ワークツリーにコピーされません。"
+    }
+  }
+}

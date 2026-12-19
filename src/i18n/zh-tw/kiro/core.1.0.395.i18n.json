@@ -76,7 +76,7 @@
       "kiroStandalone.taskInWorktree": "新建工作樹…",
       "kiroStandalone.taskInWorktreeDesc": "建立分支和工作樹，然後在那裡開始會話",
       "kiroStandalone.taskPickProject": "此任務的會話要在哪個專案中執行？",
-      "kiroStandalone.taskPickTargetNoProject": "當前沒有開啟的專案 — 可以建立工作樹，或在雲端執行",
+      "kiroStandalone.taskPickTargetNoProject": "沒有任何專案處於開放狀態——請選擇開始此任務的位置。",
       "kiroStandalone.taskPickTargetTitle": "為此任務開始會話",
       "kiroStandalone.tasks": "任務",
       "kiroStandalone.tasksAuthRequired": "登入已過期。開啟我的任務以登入。",

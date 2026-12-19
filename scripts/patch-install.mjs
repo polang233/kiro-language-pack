@@ -3,14 +3,9 @@
  * Optional, unsupported: translates the strings a language pack cannot reach by
  * rewriting files inside the installed Kiro.
  *
- * Three sources of unreachable text, all confirmed by `npm run audit`:
- *   1. Inline localizable manifest strings in extensions/kiro.kiro-agent/package.json
- *      are inline English literals with no `%key%` indirection - the SPECS view title,
- *      the tree view welcome text and its buttons, most MCP commands.
- *   2. Workflow names and descriptions in dist/extension.js. Kiro declares `"l10n"` but
- *      never calls `vscode.l10n.t()`, so nothing localizes them.
- *   3. The React chat UI under packages, in each package's dist directory - "Let's build",
- *      the Autopilot tooltip, the changed-files bar.
+ * Three sources: inline manifest fields, extension UI messages, and React webviews.
+ * scripts/index-bundles.mjs records display-only literals for the supported build.
+ * Legacy dictionaries remain separate from short, position-sensitive translations.
  *
  * This edits the application directory. Consequences, in order of how likely they are to
  * bite: a Kiro update replaces the files and the translations are gone; a failed patch can
@@ -51,6 +46,8 @@ import { spawnSync } from 'node:child_process';
 import { p, readJson, log, fail, parseArgs, loadConfig } from './lib/util.mjs';
 import { findKiroInstalls, readKiroInfo, extensionsDir, argvJsonPath } from './lib/kiro-paths.mjs';
 import { argvLocale } from './lib/argv.mjs';
+import { translateBundle } from './lib/bundle-literals.mjs';
+import { translateDisplayFields } from './lib/display-fields.mjs';
 import { PatchState, atomicWrite, sha256, writeJsonAtomic } from './lib/patch-state.mjs';
 import { backupLimit, leftoverMessage, leftoverPatches, pruneBuilds, reportPreviousBuilds, reportAppProcesses } from './lib/install-maintenance.mjs';
 
@@ -322,6 +319,7 @@ const localeId = locale.id;
 
 const patchFile = patchDataFile(localeId);
 const patch = readJson(patchFile);
+const bundleIndex = readJson(p('src', 'i18n', 'bundle-index.json'), null);
 
 /**
  * `--no-x` and `--x=false` are the same request. Parsing stores them under different
@@ -425,21 +423,44 @@ function patchManifest() {
 // --- 2 and 3. literals inside bundles ---------------------------------------
 
 function patchBundle(file, map, label) {
+  const name = relative(file);
+  const entry = bundleIndex?.bundles[name];
+  const indexedBuild = info.kiroVersion === bundleIndex?.kiroVersion;
+  if (indexedBuild && !entry && !state.record?.files[name]) {
+    return { replaced: 0, perString: [], label };
+  }
   const before = state.source(file);
+  if (entry) {
+    const result = translateBundle(before, entry, bundleIndex.keys, patch.ui ?? {});
+    if (result) {
+      const { replacements } = result;
+      const after = translateDisplayFields(name, result.after, patch.display, patch.ui, replacements);
+      const replaced = replacements.reduce((n, item) => n + item.count, 0);
+      if (replaced) plan.push({ file: name, kind: label, replacements });
+      commit(file, before, after, replaced);
+      const perString = replacements.map(r => r.count + 'x ' + JSON.stringify(r.english.slice(0, 70)));
+      return { replaced, perString, label };
+    }
+  }
+  if (indexedBuild) {
+    log.warn('Unexpected bundle contents, skipping UI literals: ' + name);
+    commit(file, before, before, 0);
+    return { replaced: 0, perString: [], label };
+  }
   let after = before;
   let replaced = 0;
   const perString = [];
   const replacements = [];
 
-  // Longest first: "files changed" must be consumed before "file changed", or the
-  // shorter entry would match inside the longer one.
+  // Legacy builds only. Require complete quoted literals, never fragments of
+  // a longer string.
   for (const english of Object.keys(map).sort((a, b) => b.length - a.length)) {
     const translated = map[english];
     if (translated === english) continue;
-    const parts = after.split(english);
+    const parts = after.split(JSON.stringify(english));
     const n = parts.length - 1;
     if (n === 0) continue;
-    after = parts.join(translated);
+    after = parts.join(JSON.stringify(translated));
     replaced += n;
     perString.push(`${n}x ${JSON.stringify(english.slice(0, 60))}`);
     replacements.push({ english, translated, count: n });
@@ -484,8 +505,7 @@ function patchWebviews() {
   let files = 0;
   let replaced = 0;
   const seen = new Set();
-  for (const file of bundleFiles(path.join(extDir, 'packages'))) {
-    if (!file.includes(`${path.sep}dist${path.sep}`)) continue;
+  for (const file of webviewFiles()) {
     const result = patchBundle(file, webviewMap, 'webview');
     if (!result.replaced) continue;
     files++;
@@ -496,6 +516,17 @@ function patchWebviews() {
   log.plain(`  ${replaced} literal(s) across ${files} file(s)`);
   const missing = Object.keys(webviewMap).length - seen.size;
   if (missing > 0) log.warn(`  ${missing} mapped literal(s) not found in any bundle - Kiro may have reworded them`);
+}
+
+function* webviewFiles() {
+  for (const file of bundleFiles(path.join(extDir, 'packages'))) {
+    if (file.includes(`${path.sep}dist${path.sep}`)) yield file;
+  }
+  if (bundleIndex) {
+    for (const file of bundleFiles(path.join(extDir, 'bundled-webviews'))) {
+      if (bundleIndex.bundles[relative(file)]) yield file;
+    }
+  }
 }
 
 // --- run --------------------------------------------------------------------

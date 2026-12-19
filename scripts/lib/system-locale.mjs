@@ -1,9 +1,11 @@
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-/** Map an OS language to one of the two translations shipped by this package. */
-export function chineseLocale(language) {
+/** Map an OS language to one of the translations shipped by this package. */
+export function packLocale(language) {
   const tag = String(language ?? '').trim().split(/[.:@]/)[0].replaceAll('_', '-').toLowerCase();
+  if (/^ja(?:-|$)/.test(tag)) return 'ja';
+  if (/^ko(?:-|$)/.test(tag)) return 'ko';
   if (tag === 'zh-cht' || tag === 'cht' || /^(tw|hk|mo)$/.test(tag)) return 'zh-tw';
   if (/(^|-)hans($|-)/.test(tag)) return 'zh-cn';
   if (/(^|-)hant($|-)/.test(tag) || /(^|-)(tw|hk|mo)($|-)/.test(tag)) return 'zh-tw';

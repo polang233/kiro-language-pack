@@ -219,7 +219,7 @@
       "sessionFiles.toggle": "切換其他檔案"
     },
     "vs/sessions/contrib/changes/browser/sessionsChangesAccessibilityHelp": {
-      "sessionsChanges.diffView": "檔案差異可並排或內聯顯示。使用“切換差異檢視”命令可在兩者之間切換{0}。",
+      "sessionsChanges.diffView": "在編輯器的標題區域中的「更多操作」選單中，選擇「內聯」、「並排」或「自動佈局」。使用「切換首選差異檢視」命令可以在內聯佈局和自動佈局之間切換{0}。",
       "sessionsChanges.sessionFiles": "“其他檔案”列出本會話中在工作區外建立、編輯或刪除的檔案，例如主目錄中的配置檔案。這些檔案不屬於工作區，不會被提交。",
       "sessionsChanges.sessionFilesToggle": "“其他檔案”標題是一個按鈕。按 Enter 或空格可摺疊或展開列表。展開後，用方向鍵瀏覽檔案，按 Enter 開啟：已建立或已刪除的檔案會在編輯器中開啟，已編輯的檔案會與會話開始前的內容進行差異比較。"
     },

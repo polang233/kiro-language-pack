@@ -123,7 +123,7 @@
       "kiroHub.projects.namePlaceholder": "项目名称",
       "kiroHub.projects.namePrompt": "输入项目名称",
       "kiroHub.projects.newProjectPick": "新建项目…",
-      "kiroHub.projects.nothingToAdd": "会话中心的所有内容都已包含在“{0}”中。",
+      "kiroHub.projects.nothingToAdd": "所有已列出的会话和文件夹都已经在 \"{0}\" 中了。",
       "kiroHub.projects.oneMember": "1 项",
       "kiroHub.projects.renameTitle": "重命名项目",
       "kiroHub.projects.workspace": "工作区"

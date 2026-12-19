@@ -1,7 +1,7 @@
 {
   "name": "@polang233/kiro-language-pack",
-  "version": "1.3.0",
-  "description": "Kiro 简体/繁体中文汉化工具，自动选择系统语言，支持一键安装与恢复。",
+  "version": "1.4.0",
+  "description": "Kiro IDE 简繁中文、日语、韩语语言包 · 日本語・한국어 · 安装、预览与恢复。",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -18,11 +18,12 @@
   "scripts": {
     "detect": "node scripts/detect-kiro.mjs",
     "extract": "node scripts/extract.mjs",
+    "index:bundles": "node scripts/index-bundles.mjs",
     "audit": "node scripts/audit-manifest.mjs",
     "gap": "node scripts/gap.mjs",
     "check-upgrade": "node scripts/check-upgrade.mjs",
     "patch": "node scripts/patch-install.mjs",
-    "test": "node scripts/test-extension.mjs && node --test scripts/test-cli.mjs scripts/test-upgrade.mjs scripts/test-manifest-patch.mjs scripts/test-install-maintenance.mjs && node scripts/test-patch.mjs",
+    "test": "node scripts/test-extension.mjs && node --test scripts/test-cli.mjs scripts/test-upgrade.mjs scripts/test-manifest-patch.mjs scripts/test-bundle-literals.mjs scripts/test-install-maintenance.mjs && node scripts/test-patch.mjs",
     "sync": "node scripts/sync-upstream.mjs",
     "build": "node scripts/build.mjs",
     "coverage": "node scripts/coverage.mjs",
@@ -41,6 +42,8 @@
   },
   "devDependencies": {
     "@vscode/vsce": "3.2.1",
+    "acorn": "8.19.2",
+    "acorn-walk": "8.3.5",
     "opencc-js": "1.4.1",
     "ovsx": "0.10.1"
   },
@@ -55,6 +58,9 @@
     "src/extension/main.cjs",
     "src/i18n/zh-cn/patch/kiro.kiroAgent.json",
     "src/i18n/zh-tw/patch/kiro.kiroAgent.json",
+    "src/i18n/ja/patch/kiro.kiroAgent.json",
+    "src/i18n/ko/patch/kiro.kiroAgent.json",
+    "src/i18n/bundle-index.json",
     "assets/language-pack.vsix",
     "config.json",
     "LICENSE",
@@ -72,6 +78,10 @@
     "cli",
     "chinese",
     "zh-cn",
-    "zh-tw"
+    "zh-tw",
+    "japanese",
+    "korean",
+    "日本語",
+    "한국어"
   ]
 }

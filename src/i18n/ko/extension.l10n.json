@@ -1,0 +1,18 @@
+{
+  "Display language set to {0}. Restart Kiro to apply it. The language pack stays installed; switch again anytime without reinstalling.": "표시 언어를 {0}(으)로 설정했습니다. 적용하려면 Kiro를 다시 시작하세요. 다시 설치하지 않고 언제든지 언어를 변경할 수 있습니다.",
+  "{0} Quit and start Kiro again.": "{0} Kiro를 종료한 후 다시 시작하세요.",
+  "Restart now": "지금 다시 시작",
+  "Later": "나중에",
+  "The display language is already {0}.": "표시 언어가 이미 {0}(으)로 설정되어 있습니다.",
+  "Could not write {0}: {1}. Run \"Configure Display Language\" from the Command Palette instead.": "{0}에 쓸 수 없습니다. {1}. 명령 팔레트에서 ‘표시 언어 구성’을 실행하세요.",
+  "Kiro Language Pack": "Kiro 언어 팩",
+  "Switch language only — does not uninstall the pack. Restart required.": "표시 언어만 변경합니다. 언어 팩은 제거되지 않습니다. 다시 시작해야 합니다.",
+  "Applies workbench and Kiro UI. The pack stays installed — switch languages anytime without reinstalling.": "편집기와 Kiro 화면에 적용됩니다. 다시 설치하지 않고 언제든지 언어를 변경할 수 있습니다.",
+  "Built-in English. Menus, Settings, session list and other Kiro panels all return to English. The pack stays installed — pick a language again later, no reinstall.": "기본 제공 영어로 돌아갑니다. 메뉴, 설정, 세션 목록 등 Kiro 화면이 영어로 표시됩니다. 다시 설치할 필요가 없습니다.",
+  "current": "현재",
+  "Show in Extensions": "확장 보기에서 표시",
+  "Do not ask again": "다시 묻지 않음",
+  "{0} also provides the workbench translations for a language this pack covers. Only one of them can win, and which one is not stable across restarts. Uninstall the other pack.": "{0}에서도 같은 언어의 번역을 제공합니다. 다시 시작할 때마다 적용되는 번역이 달라질 수 있습니다. 다른 언어 팩을 제거하세요.",
+  "Kiro Language Pack is installed ({0}), but the display language is still {1}.": "Kiro 언어 팩({0})이 설치되어 있지만 표시 언어는 여전히 {1}입니다.",
+  "Select language": "언어 선택"
+}

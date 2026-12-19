@@ -2,10 +2,11 @@
   "version": "1.0.0",
   "contents": {
     "vs/platform/agentHost/common/agentHostEnablementService": {
-      "chat.defaultToCopilotHarness": "启用后，新的编辑器和面板对话默认使用智能体主机的 Copilot CLI，而非本地运行环境。需要启用 `#{0}#`。"
+      "chat.defaultToCopilotHarness": "当启用该功能时，新的编辑器和面板聊天会话将默认使用智能体 SDK，而不是本地工具集。",
+      "chatAgentHostConfigurationTitle": "聊天智能体主机"
     },
     "vs/platform/dialogs/electron-browser/dialog": {
-      "aboutDetail": "版本：{0}\nVSCode 版本：{1}\n提交：{2}\n日期：{3}\nKiro Agent：{4}\nElectron：{5}\nChromium：{6}\nNode.js：{7}\nV8：{8}\n操作系统：{9}"
+      "aboutDetail": "版本: {0}\nVS Code 版本: {1}\n提交: {2}\n日期: {3}\nKiro Agent: {4}\nElectron: {5}\nChromium: {6}\nNode.js: {7}\nV8: {8}\n@github/copilot: {9}\n@github/copilot-sdk: {10}\n操作系统: {11}"
     },
     "vs/platform/extensionManagement/common/abstractExtensionManagementService": {
       "notFoundCompatibleDependency": "无法安装扩展“{0}”，因为它与当前版本的 {1} 不兼容（版本 {2}，VSCode 版本 {3}）。"
@@ -14,23 +15,23 @@
       "aboutDetail": "版本：{0}\nVSCode 版本：{1}\n提交：{2}\n日期：{3}\n浏览器：{4}"
     },
     "vs/workbench/contrib/agentsVoice/browser/agentsVoice.contribution": {
-      "agents.voice.voice": "助手朗读回复时使用的声音。语音模式连接期间更改此设置会立即生效。"
+      "agents.voice.voice": "这是助手在大声朗读回复时所使用的声音。当语音模式处于开启状态时，更改此声音会立即生效。如需自定义语音模式的设置和行为方式，请参考[语音模式说明](command:{0})。"
     },
     "vs/workbench/contrib/chat/browser/actions/chatAccessibilityHelp": {
-      "chat.vscodePet": "输入 /vscode-pet 可显示或隐藏输入框上方的 VS Code 宠物。可水平拖动它来调整位置，或按 Tab 聚焦后使用左右方向键移动。按 Enter 或空格键与它互动。"
+      "chat.vscodePet": "输入 /vscode-pet，以显示或隐藏位于输入框上方的 VS Code 专属图标 “Blobby”。 在处于活动状态的任何编辑窗口或“智能体”界面中，都会出现一个宠物角色。 可以用鼠标将物品在聊天窗口中拖动，然后释放鼠标以将其放下。或者，也可以将物品朝任意方向滑动，从而让物品随着手势移动，之后再由重力将其拉下。 在释放拖动操作后，指针的碰撞行为会被忽略半秒钟。 之后，当宠物下落时，将指针移动到宠物的上方，这样就能让宠物向上弹起。指针的移动方向以及宠物与指针接触的位置，都会影响到宠物的弹跳效果。 横向和向上的移动并不会开始计算反弹次数。 在宠物轨道旁边，有一个计数器。当宠物落地后，这个计数器会持续跳动，并且会保持这种状态长达五秒钟。或者，直到下一个宠物做出反应或互动为止。 如果至少有二十次弹跳，那幺就会触发彩纸的发射效果，除非启用了减速运动功能。 如果它掉到了输入点的外面，那幺底部会出现“消失效果”，而顶部则会出现“重新出现效果”。之后，它会自动回到输入点处。 当指针在宠物的左右两侧之间快速移动时，会让宠物感到头晕。 使用键盘时，先使用 Tab 键将焦点集中在宠物上，然后使用左右箭头键让宠物在屏幕上跳跃移动，直到它到达屏幕的边缘为止。 按住 Shift 键，同时使用左或右箭头键来将其向墙壁方向投掷；当物体在空中时，按下 Enter 或 Space 键可以将其向上弹回。 快速交替使用那些未经修改的箭头，以此来制造眩晕感。 当该按钮处于闲置状态时，请按“Enter”或“Space”键来与其进行交互。 当某项成就被解锁时，宠物角色会持续 10 秒显示金色的星星。在这段时间内激活宠物角色，就可以查看相关的成就了。 打开其上下文菜单{0} 例如，使用 Shift+F10 键。然后，使用上下箭头键来选择 “Achievements”、“Go on the Run”、“Come Back”、“Grow”、“Shrink”、“Reset Size” 或 “Change Color”。最后，按下 Enter 键以激活所选选项。 “Grow and Shrink”功能会以 20% 为步长来调整大小。而“Reset Size”功能则可以将大小恢复到默认状态。 宠物的位置、大小以及颜色这些信息是共享的，无论用户处于哪个聊天窗口中，这些信息都会被保留下来，即使重新启动设备后也是如此。"
     },
     "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostPromptCacheNotification": {
-      "promptCacheExpiration.description": "下一条提示的费用会增加。建议开始新对话。"
+      "promptCacheExpiration.description": "下一个提示将会增加成本。建议开始一个新的聊天会话吧。[了解更多]({0})"
     },
     "vs/workbench/contrib/chat/browser/chat.shared.contribution": {
-      "chat.plugins.extraMarketplaces": "企业管理的额外插件市场，与 {0} 合并使用。",
-      "dictation.experimental.llmCleanup": "实验性功能：口述时定期优化已确定的文本，并在完成后通过小型语言模型恢复标点、大小写、段落和列表。需要启用 Copilot；转写文本会发送给语言模型进行整理。没有可用模型时保留原始转写文本。"
+      "chat.plugins.extraMarketplaces": "由企业管理的额外插件市场。与 {0} 相连。某个插件的 `autoUpdate` 值会覆盖来自该市场的插件的 {1} 设置。",
+      "dictation.experimental.llmCleanup": "实验阶段：当听写任务结束时，最终的转录文本会被送入一个小型的语言模型中，以恢复标点符号、大写字母的使用、段落划分以及列表的排列顺序。此操作需要启用 Copilot 功能；转录文本会被发送给语言模型进行处理。如果无法使用该模型，则系统会返回原始的转录文本。"
     },
     "vs/workbench/contrib/chat/browser/widget/chatContentParts/chatTurnPillsPart": {
       "chat.turnChanges.viewAllAccessible": "查看所有文件更改，新增 {0} 行，删除 {1} 行"
     },
     "vs/workbench/contrib/chat/electron-browser/toggleRemoteConnectionsActionViewItem": {
-      "tunnelHost.hover.idle": "允许访问远程会话"
+      "tunnelHost.hover.idle": "允许来自其他计算机的连接和 {0}"
     },
     "vs/workbench/services/extensionManagement/electron-browser/remoteExtensionManagementService": {
       "notFoundCompatibleDependency": "无法安装扩展“{0}”，因为它与当前版本的 {1} 不兼容（版本 {2}，VSCode 版本 {3}）。"
@@ -38,6 +39,96 @@
     "vs/workbench/contrib/remoteTunnel/electron-browser/remoteTunnel.contribution": {
       "initialize.progress.title": "[正在查找远程隧道](command:{0})",
       "progress.turnOn.final": "现在可以随时通过安全隧道 [{0}](command:{4}) 访问此计算机。要从其他计算机连接，请使用生成的 [{1}]({2}) 链接，或使用桌面版或网页版的 [{6}]({7}) 扩展。可以通过 VS Code 的“帐户”菜单[配置](command:{3})或[关闭](command:{5})此访问。"
+    },
+    "vs/platform/agentHost/common/agentHostSchema": {
+      "agentHost.config.codexAgentEnabled.title": "Codex 智能体",
+      "agentHost.config.httpProxy.title": "HTTP 代理",
+      "agentHost.sessionConfig.mode.autopilot": "自动模式"
+    },
+    "vs/platform/agentHost/common/agentMerge": {
+      "agentMerge.config.enabled": "智能体合并"
+    },
+    "vs/platform/agentHost/common/autoModeTiers": {
+      "autoModeTier.fusionHigh": "高",
+      "autoModeTier.fusionStandard": "标准"
+    },
+    "vs/platform/agentHost/common/changesetUri": {
+      "agentMergeChangeset.label": "智能体合并"
+    },
+    "vs/platform/agentHost/common/reasoningEffort": {
+      "reasoningEffort.ultra": "极高"
+    },
+    "vs/platform/agentHost/node/codex/codexAgent": {
+      "codex.sessionConfig.personality.pragmatic": "务实"
+    },
+    "vs/platform/environment/node/argv": {
+      "experimentalApis": "为扩展启用提议中的 API。可传入一个或多个扩展 ID，分别启用。"
+    },
+    "vs/workbench/browser/actions/quickAccessActions": {
+      "quickOpenWithModes": "快速打开"
+    },
+    "vs/workbench/contrib/chat/browser/actions/chatActions": {
+      "interactiveSession.focusTodosView.label": "在待办事项和输入框之间切换焦点"
+    },
+    "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationListWidget": {
+      "agent": "智能体"
+    },
+    "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationWelcomePagePromptLaunchers": {
+      "customizationMarketplace": "扩展市场"
+    },
+    "vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheExplorerView": {
+      "chatDebug.cache.filterAgentsLabel": "智能体",
+      "chatDebug.cache.requestShape.toolSearchRequest": "tool_search_output 请求"
+    },
+    "vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedDocumentEntry": {
+      "default": "聊天编辑"
+    },
+    "vs/workbench/contrib/chat/browser/chatProgressConfiguration": {
+      "chat.progressAnimation.draw.label": "绘制"
+    },
+    "vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxSessionConfig": {
+      "cloudSandbox.autopilot": "自动模式"
+    },
+    "vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl": {
+      "chatPluginsWhen": "条件"
+    },
+    "vs/workbench/contrib/chat/common/promptSyntax/computeAutomaticInstructions": {
+      "debugDetail.noPattern": "没有 applyTo 模式"
+    },
+    "vs/workbench/contrib/chat/electron-browser/actions/exportAgentTracesDb": {
+      "exportAgentTracesDB.label": "导出智能体主机跟踪数据库…"
+    },
+    "vs/workbench/contrib/debug/browser/linkDetector": {
+      "fileLinkWithPath": "按住 Ctrl 并单击以{0}\n{1}",
+      "fileLinkWithPathMac": "按住 Cmd 并单击以{0}\n{1}"
+    },
+    "vs/workbench/contrib/debug/common/loadedScriptsPicker": {
+      "moveFocusedView.selectView": "按名称搜索已加载的脚本"
+    },
+    "vs/workbench/contrib/extensions/browser/extensionEditor": {
+      "Marketplace Info": "扩展市场"
+    },
+    "vs/workbench/contrib/extensions/browser/extensionsWorkbenchService": {
+      "disallowed extensions": "部分扩展已被配置禁止，因此已停用。",
+      "disallowed extensions by policy": "系统管理员禁止使用部分扩展，这些扩展已停用。"
+    },
+    "vs/workbench/contrib/mcp/browser/mcpServerEditor": {
+      "Marketplace Info": "扩展市场"
+    },
+    "vs/workbench/contrib/notebook/browser/notebookAccessibilityProvider": {
+      "notebookTreeAriaLabel": "笔记本"
+    },
+    "vs/workbench/contrib/preferences/browser/settingsLayout": {
+      "proxy": "代理"
+    },
+    "vs/workbench/contrib/preferences/browser/settingsSearchMenu": {
+      "extSettingsSearch": "扩展 ID…"
+    },
+    "vs/workbench/contrib/search/browser/replaceService": {
+      "fileReplaceChanges": "{0} ↔ {1}（替换预览）"
+    },
+    "vs/workbench/services/userDataSync/browser/userDataSyncWorkbenchService": {
+      "no authentication providers": "没有可用的身份验证提供程序，无法启用设置同步。"
     }
   }
 }

@@ -1,0 +1,9 @@
+{
+  "category": "Language Pack",
+  "select": "Select Display Language",
+  "settings": "Open Language Pack Settings",
+  "auto": "Follow the current editor language.",
+  "localized": "Translate the editor and Kiro panels.",
+  "english": "Use built-in English. Keep the pack installed.",
+  "description": "Select a language and restart Kiro. If you used the optional application patch, run the installer again with the same language. To undo the patch, run `npx @polang233/kiro-language-pack@latest restore`."
+}

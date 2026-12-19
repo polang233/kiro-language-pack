@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chineseLocale, systemLocale } from './lib/system-locale.mjs';
+import { packLocale, systemLocale } from './lib/system-locale.mjs';
 import { parseCli } from './lib/cli.mjs';
 import { nodeScript } from './lib/npm-tooling.mjs';
 import { p, readJson, parseArgs } from './lib/util.mjs';
 
 test('Traditional Chinese regions and script, with explicit script taking precedence', () => {
   for (const tag of ['zh-TW', 'zh_HK.UTF-8', 'zh-MO', 'zh-Hant', 'zh-Hant-HK', 'zh-CHT', 'TW', 'HK', 'MO']) {
-    assert.equal(chineseLocale(tag), 'zh-tw', tag);
+    assert.equal(packLocale(tag), 'zh-tw', tag);
   }
   for (const tag of ['zh-CN', 'zh_SG.UTF-8', 'zh-Hans-HK', 'en-US', 'C.UTF-8', '', undefined]) {
-    assert.equal(chineseLocale(tag), 'zh-cn', tag);
+    assert.equal(packLocale(tag), 'zh-cn', tag);
   }
+});
+
+test('Japanese and Korean use their own UI locale', () => {
+  for (const tag of ['ja', 'ja_JP.UTF-8', 'JA-jp']) assert.equal(packLocale(tag), 'ja');
+  for (const tag of ['ko', 'ko_KR.UTF-8', 'ko-KR']) assert.equal(packLocale(tag), 'ko');
+  for (const id of ['ja', 'ko']) assert.equal(parseCli(['--locale=' + id]).options.locale, id);
 });
 
 test('Windows reads UI culture even when a terminal LANG is English', () => {

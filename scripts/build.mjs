@@ -391,17 +391,21 @@ function writeRuntime(outDir, manifest, localeList) {
   // Nothing here is needed before the workbench is up, and nothing should slow startup.
   manifest.activationEvents = ['onStartupFinished'];
 
-  manifest.contributes.commands = [
-    {
-      command: 'kiroLanguagePack.selectLanguage',
-      title: 'Select Display Language',
-      category: 'Language Pack'
-    },
-    {
-      command: 'kiroLanguagePack.openSettings',
-      title: 'Open Language Pack Settings',
-      category: 'Language Pack'
+  // VS Code resolves package.nls resources before the extension activates.
+  // Keep a complete English fallback for unlocalized installations.
+  for (const id of ['', ...localeList.map(l => l.id)]) {
+    const filename = id ? 'package.nls.' + id + '.json' : 'package.nls.json';
+    const file = p('src', 'extension', filename);
+    if (id && !fs.existsSync(file)) continue;
+    const labels = readJson(file);
+    for (const l of localeList) {
+      labels['language.' + l.id] = l.localizedLanguageName + ' — ' + labels.localized;
     }
+    writeJson(path.join(outDir, filename), labels);
+  }
+  manifest.contributes.commands = [
+    { command: 'kiroLanguagePack.selectLanguage', title: '%select%', category: '%category%' },
+    { command: 'kiroLanguagePack.openSettings', title: '%settings%', category: '%category%' }
   ];
 
   manifest.contributes.configuration = {
@@ -409,21 +413,10 @@ function writeRuntime(outDir, manifest, localeList) {
     properties: {
       'kiroLanguagePack.language': {
         type: 'string',
-        enum: ['auto', ...localeList.map((l) => l.id), 'en'],
-        enumDescriptions: [
-          'Follow the editor. The display language stays whatever argv.json says; this extension only offers to change it once.',
-          ...localeList.map((l) => `${l.localizedLanguageName} (${l.languageName}) — workbench and Kiro UI. Pack stays installed.`),
-          'English (built-in). Workbench and Kiro UI all return to English. The pack stays installed — switch back anytime without reinstalling.'
-        ],
+        enum: ['auto', ...localeList.map(l => l.id), 'en'],
+        enumDescriptions: ['%auto%', ...localeList.map(l => '%language.' + l.id + '%'), '%english%'],
         default: 'auto',
-        markdownDescription:
-          'Display language for the Kiro interface (editor chrome **and** Kiro panels such as the session list and Settings).\n\n' +
-          'Changing this writes only the `locale` field of `argv.json` and offers to restart. ' +
-          'It does **not** uninstall the extension — translations stay on disk, so you can switch ' +
-          'Chinese ↔ English repeatedly without reinstalling.\n\n' +
-          'To remove the pack entirely: uninstall the extension, then set this to `en` (or delete ' +
-          '`locale` in `argv.json`) and restart. If you used the optional install patch, also run ' +
-          '`npm run patch -- --restore`.',
+        markdownDescription: '%description%',
         scope: 'application'
       }
     }

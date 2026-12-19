@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/platform/agentHost/common/agentHostSchema": {
+      "agentHost.config.computerUseEnabled.title": "コンピューター操作"
+    },
+    "vs/platform/agentHost/common/agentMerge": {
+      "agentMerge.config.enabled": "エージェントによるマージ"
+    },
+    "vs/platform/agentHost/common/autoModeTiers": {
+      "autoModeTier.fusionHigh": "高",
+      "autoModeTier.fusionStandard": "標準"
+    },
+    "vs/platform/agentHost/common/copilotCliConfig": {
+      "agentHost.config.localModelLlamaServerPath.title": "llama-server のパス"
+    },
+    "vs/platform/agentHost/common/reasoningEffort": {
+      "reasoningEffort.ultra": "最高"
+    },
+    "vs/platform/agentHost/node/codex/codexAgent": {
+      "codex.sessionConfig.webSearchMode": "Web 検索"
+    },
+    "vs/workbench/browser/actions/quickAccessActions": {
+      "quickOpenWithModes": "クイック オープン"
+    },
+    "vs/workbench/contrib/chat/browser/actions/chatActions": {
+      "actions.interactiveSession.focus": "チャット一覧にフォーカス",
+      "interactiveSession.focusInput.label": "チャット入力欄にフォーカス"
+    },
+    "vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostCustomizationMarketplaceInstallProvider": {
+      "agentHost.customizationInstall.skillFilesModified": "\n\nインストール済みのファイルが変更されました。この確認後にファイルが変更された場合、SDK は削除を拒否します。"
+    },
+    "vs/workbench/contrib/chat/browser/aiCustomization/aiCustomizationWelcomePagePromptLaunchers": {
+      "customizationMarketplace": "マーケットプレース"
+    },
+    "vs/workbench/contrib/chat/browser/chatPetAchievements": {
+      "chatPet.accessory.bambooHat": "竹笠",
+      "chatPet.achievement.mcpServerPresent.title": "サーバーの達人"
+    },
+    "vs/workbench/contrib/chat/browser/widget/input/modelPicker/modelPickerCard": {
+      "models.speed.fast": "高速"
+    },
+    "vs/workbench/contrib/debug/browser/linkDetector": {
+      "fileLinkWithPath": "Ctrl + クリックで{0}\n{1}",
+      "fileLinkWithPathMac": "Cmd + クリックで{0}\n{1}"
+    },
+    "vs/workbench/contrib/debug/common/loadedScriptsPicker": {
+      "moveFocusedView.selectView": "読み込み済みスクリプトを名前で検索"
+    },
+    "vs/workbench/contrib/extensions/browser/extensionEditor": {
+      "Marketplace Info": "マーケットプレース"
+    },
+    "vs/workbench/contrib/extensions/browser/extensionsWorkbenchService": {
+      "disallowed extensions": "許可されていない拡張機能が構成により無効になっています。",
+      "disallowed extensions by policy": "システム管理者が許可していない拡張機能は無効になっています。"
+    },
+    "vs/workbench/contrib/mcp/browser/mcpServerEditor": {
+      "Marketplace Info": "マーケットプレース"
+    },
+    "vs/workbench/contrib/notebook/browser/notebookExtensionPoint": {
+      "notebooks": "ノートブック"
+    },
+    "vs/workbench/contrib/scm/browser/scmViewPane": {
+      "expand all": "すべてのリポジトリを展開"
+    },
+    "vs/workbench/contrib/terminal/browser/terminalInstance": {
+      "shellIntegration.basic": "基本"
+    },
+    "vs/workbench/contrib/terminalContrib/accessibility/browser/terminal.accessibility.contribution": {
+      "workbench.action.terminal.focusAccessibleBuffer": "ターミナルのアクセシブル ビューにフォーカス"
+    },
+    "vs/workbench/services/files/electron-browser/diskFileSystemProvider": {
+      "fileWatcher": "ファイル ウォッチャー"
+    }
+  }
+}

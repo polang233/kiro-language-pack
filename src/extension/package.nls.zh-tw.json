@@ -1,0 +1,9 @@
+{
+  "category": "語言套件",
+  "select": "選取顯示語言",
+  "settings": "開啟語言套件設定",
+  "auto": "沿用編輯器目前的顯示語言。",
+  "localized": "翻譯編輯器與 Kiro 面板。",
+  "english": "使用內建英文，保留語言套件。",
+  "description": "選取語言後請重新啟動 Kiro。若已套用額外的程式修補，請指定相同語言並重新執行安裝程式。若要還原，請執行 `npx @polang233/kiro-language-pack@latest restore`。"
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "package": {
+      "config.defaultCloneDirectory": "기본적으로, Git 저장소를 클론할 때 사용되는 위치입니다. 또한, 이 머신이 GitHub 환경으로 공유된 경우, remote 클라이언트가 클론하는 저장소의 루트 폴더로도 사용됩니다. 단, chat.agentHost.defaultCloneDirectory가 설정되어 있지 않다면 그렇지 않습니다. 원격 클론된 파일들은 <root>/<owner>/<repository>라는 경로에 저장됩니다.",
+      "config.worktreeIncludeFiles": "새로운 작업 트리를 생성할 때 포함될 파일과 폴더에 대해 패턴을 설정해야 합니다. `.gitignore` 구문을 사용하여 해당 패턴에 맞는 파일과 폴더만이 새로운 작업 트리로 복사됩니다. 즉, `.gitignore`에 나와 있는 파일과 폴더들은 git에 의해 무시됩니다."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "category": "언어 팩",
+  "select": "표시 언어 선택",
+  "settings": "언어 팩 설정 열기",
+  "auto": "편집기의 현재 표시 언어를 유지합니다.",
+  "localized": "편집기와 Kiro 패널을 번역합니다.",
+  "english": "언어 팩을 유지하고 기본 제공 영어를 사용합니다.",
+  "description": "언어를 선택한 다음 Kiro를 다시 시작하세요. 추가 패치를 적용한 경우 같은 언어를 지정해 설치 프로그램을 다시 실행하세요. 패치를 복원하려면 `npx @polang233/kiro-language-pack@latest restore`를 실행하세요."
+}

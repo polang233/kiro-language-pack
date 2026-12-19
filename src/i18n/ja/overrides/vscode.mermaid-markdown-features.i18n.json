@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "package": {
+      "config.markdown-mermaid.maxHeight.markdownDescription": "図の最大高さです。`80vh`や`400px`といった単位を持つCSS値で指定する必要があります。空欄にしておくと、内容に基づいて自動的に図のサイズを調整されます。Markdownエディターでは、ピクセル値は図の初期の高さを制限するだけであり、その後でも再調整が可能です。"
+    }
+  }
+}

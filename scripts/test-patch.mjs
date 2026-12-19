@@ -11,6 +11,8 @@ import { patchStatePaths, sha256 } from './lib/patch-state.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const sources = [
+  'scripts/lib/bundle-literals.mjs',
+  'scripts/lib/display-fields.mjs',
   'scripts/patch-install.mjs', 'scripts/lib/patch-state.mjs', 'scripts/lib/util.mjs',
   'scripts/lib/kiro-paths.mjs', 'scripts/lib/argv.mjs', 'scripts/lib/install-maintenance.mjs', 'src/extension/main.cjs'
 ];

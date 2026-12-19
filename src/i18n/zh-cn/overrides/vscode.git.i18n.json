@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "package": {
+      "config.defaultCloneDirectory": "这是克隆 Git 仓库的默认位置。当这台机器被用作 GitHub 环境时，如果未设置 chat.agentHost.defaultCloneDirectory 参数，那幺远程客户端克隆的仓库也会存储在这个目录下，即 <root>/<owner>/<repository> 路径下。",
+      "config.worktreeIncludeFiles": "请使用 `.gitignore` 语法来配置在创建新的工作树时需要包含的文件和文件夹的模式。只有那些符合这些模式且被 Git 忽略的文件和文件夹才会被复制到新创建的工作树中。例如，那些列在 `.gitignore` 文件中的文件或文件夹就会被忽略。"
+    }
+  }
+}

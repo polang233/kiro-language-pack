@@ -154,7 +154,7 @@
       "kiroStandalone.notifyBilling": "賬單",
       "kiroStandalone.notifyBillingDesc": "為賬單和用量事件（用量重置、資源不足、超額）顯示應用內通知。",
       "kiroStandalone.mcp": "MCP",
-      "kiroStandalone.configureMCP": "Model Context Protocol",
+      "kiroStandalone.configureMCP": "模型上下文協議",
       "kiroStandalone.configureMCPDesc": "允許在 Kiro 中使用 Model Context Protocol (MCP) 伺服器。啟用 MCP 伺服器意味著你將訪問受獨立條款約束的第三方內容。我們對此類第三方內容不加控制，並不承擔任何責任。",
       "kiroStandalone.privacy": "隱私與資料",
       "kiroStandalone.usageAnalytics": "使用情況分析",

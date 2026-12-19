@@ -6,8 +6,8 @@ User instructions define the authorized scope. Human docs: [README.md](README.md
 
 - The npm package `@polang233/kiro-language-pack` is public. Keep npm, VSIX and lockfile versions aligned.
 - Extension id stays `polang233.kiro-language-pack`. Do not derive its publisher/name from the scoped npm name.
-- `npx @polang233/kiro-language-pack@latest` defaults to `install`. Also support `install/preview/status/restore`, `--locale=zh-cn/zh-tw` and `--dir=path`. Source entry point: `node bin/cli.mjs`.
-- Detect system locale: TW/HK/MO or zh-Hant selects `zh-tw`; everything else selects `zh-cn`.
+- `npx @polang233/kiro-language-pack@latest` defaults to `install`. Also support `install/preview/status/restore`, `--locale=zh-cn/zh-tw/ja/ko` and `--dir=path`. Source entry point: `node bin/cli.mjs`.
+- Detect system locale: Japanese selects `ja`, Korean selects `ko`, TW/HK/MO or zh-Hant selects `zh-tw`; everything else selects `zh-cn`.
 - Recommend Node 22+; runtime minimum is 18.17. Bundle this version's VSIX so end users need neither source checkout nor build.
 - After an app update, users rerun install. `restore` restores only app files; the extension and display language can be switched in the app.
 

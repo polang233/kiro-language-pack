@@ -20,8 +20,11 @@ const overlays = [
   [/缺陷修復/g, '修 Bug'],
   [/能力包/g, '能力'],
   [/工作區管理器/g, '工作區管理'],
-  [/（編排器）/g, ''],
-  [/編排器/g, ''],
+  [/編排器/g, '協調器'],
+  [/文字檔案/g, '文字檔'],
+  [/文本/g, '文字'],
+  [/“/g, '「'],
+  [/”/g, '」'],
   [/許可權/g, '權限'],
   [/任務介面卡/g, '任務適配器'],
   [/此介面卡/g, '此適配器'],
@@ -34,7 +37,6 @@ const overlays = [
 function convertText(text) {
   let out = converter(text);
   for (const [re, rep] of overlays) out = out.replace(re, rep);
-  out = out.replace(/（）/g, '').replace(/\(\)/g, '');
   out = out.replace('"locale": "zh-cn"', '"locale": "zh-tw"');
   out = out.replace(
     'Terminology contract for zh-cn',
@@ -61,7 +63,20 @@ for (const src of files) {
   const rel = path.relative(srcRoot, src);
   const dst = path.join(dstRoot, rel);
   fs.mkdirSync(path.dirname(dst), { recursive: true });
-  fs.writeFileSync(dst, convertText(fs.readFileSync(src, 'utf8')), 'utf8');
+  const source = fs.readFileSync(src, 'utf8');
+  // Webview dictionary keys are exact English literals, including curly quotes.
+  // Converting the keys would make the installer miss those positions.
+  if (rel.startsWith('patch' + path.sep)) {
+    const patch = JSON.parse(source);
+    for (const group of ['manifest', 'webview', 'extension', 'ui', 'display']) {
+      for (const [english, value] of Object.entries(patch[group] ?? {})) {
+        patch[group][english] = convertText(value);
+      }
+    }
+    fs.writeFileSync(dst, JSON.stringify(patch, null, 2) + '\n', 'utf8');
+  } else {
+    fs.writeFileSync(dst, convertText(source), 'utf8');
+  }
   console.log('wrote', path.relative(p('.'), dst));
 }
 console.log(`done: ${files.length} file(s)`);

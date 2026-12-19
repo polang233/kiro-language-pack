@@ -2,13 +2,13 @@
   "version": "1.0.0",
   "contents": {
     "vs/workbench/contrib/kiroConfig/common/memorySettings": {
-      "kiroAgent.memory": "选择 Kiro 如何使用记忆并从中学习。打开或关闭记忆，或切换到「仅使用」、从「仅使用」切换走，会对新会话生效。在「使用并学习」和「使用但不学习」之间切换，会立即作用于已打开的本地会话。",
-      "kiroAgent.memory.off": "关闭",
-      "kiroAgent.memory.off.description": "不使用也不更改记忆。",
-      "kiroAgent.memory.useAndLearn": "使用并学习",
-      "kiroAgent.memory.useAndLearn.description": "使用已有记忆，并自动从会话中学习。",
-      "kiroAgent.memory.useOnly": "仅使用",
-      "kiroAgent.memory.useOnly.description": "使用已有记忆，但绝不创建、更新或删除，即使你主动要求也不例外。",
+      "kiroAgent.memory": "点击侧栏顶部的齿轮图标可打开记忆设置。点击活动栏中的记忆图标打开侧栏，或[点击此处](command:{0})。",
+      "kiroAgent.memory.off": "不使用",
+      "kiroAgent.memory.off.description": "不使用记忆",
+      "kiroAgent.memory.useAndLearn": "使用并创建记忆",
+      "kiroAgent.memory.useAndLearn.description": "利用已有的记忆，自动创建新的记忆，或者在被要求时创建新的记忆。",
+      "kiroAgent.memory.useOnly": "仅使用已有记忆",
+      "kiroAgent.memory.useOnly.description": "使用现有的记忆，但不要创造新的记忆。",
       "kiroAgent.memory.useWithoutLearning": "使用但不学习",
       "kiroAgent.memory.useWithoutLearning.description": "使用已有记忆，但不会自动创建或更新。你主动要求时，Kiro 仍可以保存一条记忆。",
       "kiroSettingsTitle": "Kiro"

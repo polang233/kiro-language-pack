@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { p, readJson, writeJson } from './lib/util.mjs';
 import { npmCommand } from './lib/npm-tooling.mjs';
-import { chineseLocale, systemLocale } from './lib/system-locale.mjs';
+import { packLocale, systemLocale } from './lib/system-locale.mjs';
 
 // ZIP central directory reader for the VSIX built by vsce; no runtime dependency.
 function zipEntry(zip, name) {
@@ -96,7 +96,7 @@ try {
     '--no-audit', '--no-fund', '--package-lock=false', tarball], { env, cwd: temp });
   const installed = path.join(runtime, 'node_modules', ...pkg.name.split('/'));
   const manifest = readJson(path.join(installed, 'package.json'));
-  for (const locale of ['zh-cn', 'zh-tw']) {
+  for (const locale of ['ja', 'ko', 'zh-cn', 'zh-tw']) {
     const relative = path.join('src', 'i18n', locale, 'patch', 'kiro.kiroAgent.json');
     assert.deepEqual(readJson(path.join(installed, relative)), readJson(p(relative)), 'shipped patch translations: ' + locale);
   }
@@ -108,8 +108,15 @@ try {
   assert.equal(extension.version, pkg.version);
   assert.equal(extension.name, config.namePrefix);
   assert.equal(extension.publisher, config.publisher);
-  assert.deepEqual(extension.contributes.localizations.map((item) => item.languageId).sort(), ['zh-cn', 'zh-tw']);
+  assert.deepEqual(extension.contributes.localizations.map((item) => item.languageId).sort(), ['ja', 'ko', 'zh-cn', 'zh-tw']);
+  assert.deepEqual(readJson(path.join(installed, 'src', 'i18n', 'bundle-index.json')),
+    readJson(p('src', 'i18n', 'bundle-index.json')));
   for (const locale of extension.contributes.localizations) {
+    const id = locale.languageId;
+    const nls = JSON.parse(zipEntry(fs.readFileSync(asset), 'extension/package.nls.' + id + '.json'));
+    assert.ok(nls.select && nls.settings && nls['language.' + id]);
+    const picker = JSON.parse(zipEntry(fs.readFileSync(asset), 'extension/l10n/bundle.l10n.' + id + '.json'));
+    assert.ok(picker['Select language']);
     for (const item of locale.translations) {
       const bytes = zipEntry(fs.readFileSync(asset), 'extension/' + item.path.replace(/^\.\//, ''));
       assert.ok(bytes.length > 0);
@@ -126,7 +133,10 @@ try {
   fs.mkdirSync(path.join(app, 'out', 'vs', 'workbench'), { recursive: true });
   writeJson(path.join(app, 'package.json'), { name: product, version: '1.131.0' });
   const versions = product === 'cursor' ? config.target.verifiedCursorVersions : config.target.verifiedKiroVersions;
-  const productJson = { nameShort: name, version: versions.at(-1), vscodeVersion: '1.131.0', commit: 'fixture-a', dataFolderName: dataFolder };
+  // This fixture uses the 1.4 legacy extension.js layout for the mixed-build
+  // recovery scenario. Indexed bundles have separate digest/offset tests.
+  const productJson = { nameShort: name, version: product === 'kiro' ? '1.4.154' : versions.at(-1),
+    vscodeVersion: '1.131.0', commit: 'fixture-a', dataFolderName: dataFolder };
   writeJson(path.join(app, 'product.json'), productJson);
   const executable = path.join(installRoot, process.platform === 'win32' ? `${name}.exe` : product);
   try { fs.linkSync(process.execPath, executable); } catch { fs.copyFileSync(process.execPath, executable); }
@@ -229,6 +239,16 @@ if(args[0] === '--install-extension') {
   assert.notEqual(traditional, original);
   assert.match(fs.readFileSync(path.join(data, 'argv.json'), 'utf8'), /"locale":\s*"zh-tw"/);
   execute(['status', ...args]);
+  for (const id of ['ja', 'ko']) {
+    execute(['install', ...args, '--locale=' + id]);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(data, 'argv.json'), 'utf8').replace(/^\s*\/\/.*$/gm, '')).locale, id);
+    const dictionary = readJson(path.join(installed, 'src', 'i18n', id, 'patch', 'kiro.kiroAgent.json'));
+    const title = JSON.parse(original).contributes.commands[0].title;
+    assert.equal(JSON.parse(fs.readFileSync(target, 'utf8')).contributes.commands[0].title, dictionary.manifest[title]);
+    assert.notEqual(dictionary.manifest[title], title);
+  }
+  execute(['install', ...args, '--locale=zh-tw']);
+  assert.equal(fs.readFileSync(target, 'utf8'), traditional);
   // External edits must survive both a refused reinstall and restore.
   fs.appendFileSync(target, '\n// external change\n');
   execute(['install', ...args, '--locale=zh-cn'], false);
@@ -263,7 +283,7 @@ if(args[0] === '--install-extension') {
   execute(['restore', ...args]);
   assert.equal(fs.readFileSync(target, 'utf8'), updated, 'restore never reinstates an older application build');
   execute(args);
-  const automaticLocale = chineseLocale(systemLocale());
+  const automaticLocale = packLocale(systemLocale());
   assert.ok(fs.readFileSync(path.join(data, 'argv.json'), 'utf8').includes(`"${automaticLocale}"`), 'default install uses the detected OS language');
   execute(['restore', ...args]);
   // Exercise npx's one-off tarball install and generated command, outside the repository.
@@ -323,7 +343,7 @@ require('node:module').syncBuiltinESMExports();
     assert.equal(selectedLocale(), automaticLocale, 'README default command uses the real OS display language');
     console.log(`npx ${pkg.name}@latest: real system ${systemLocale()} selected ${automaticLocale}.`);
     for (const [tag, expected] of [['zh-TW', 'zh-tw'], ['zh-HK', 'zh-tw'], ['zh-MO', 'zh-tw'],
-      ['zh-Hant', 'zh-tw'], ['zh-CN', 'zh-cn'], ['en-US', 'zh-cn'], ['zh-Hans-HK', 'zh-cn']]) {
+      ['zh-Hant', 'zh-tw'], ['ja-JP', 'ja'], ['ko-KR', 'ko'], ['zh-CN', 'zh-cn'], ['en-US', 'zh-cn'], ['zh-Hans-HK', 'zh-cn']]) {
       runNpx(args, tag);
       assert.equal(selectedLocale(), expected, 'npx default for simulated system ' + tag);
     }
