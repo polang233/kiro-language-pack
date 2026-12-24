@@ -1,0 +1,52 @@
+name: Kiro stable version
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: kiro-stable
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      verified: ${{ steps.version.outputs.verified }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: version
+        run: node scripts/check-stable.mjs
+
+  notify:
+    needs: check
+    if: needs.check.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+          VERIFIED: ${{ needs.check.outputs.verified }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const title = '适配 Kiro IDE ' + process.env.VERSION;
+            for await (const {data} of github.paginate.iterator(github.rest.issues.listForRepo, {
+              owner, repo, state: 'all', creator: 'github-actions[bot]', per_page: 100
+            })) {
+              if (data.some(issue => issue.title === title)) return;
+            }
+            await github.rest.issues.create({
+              owner, repo, title,
+              body: 'Windows 稳定版已更新至 ' + process.env.VERSION +
+                '，语言包最近验证的版本为 ' + process.env.VERIFIED +
+                '。请核对四语资源差异、内嵌界面和安装恢复流程。\n\n[官方下载](https://kiro.dev/downloads/) · [适配流程](https://github.com/polang233/kiro-language-pack/blob/main/docs/publishing.zh-CN.md)'
+            });

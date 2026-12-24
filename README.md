@@ -27,6 +27,14 @@ Kiro IDE 语言包，支持简体中文、繁體中文、日本語和 한국어�
 
 模型名称和用量数值保持原样。比如 `Experimental preview of DeepSeek V3.2` 会显示为「DeepSeek V3.2 实验预览版」，`0.25x Credit` 显示为「0.25 倍额度」。
 
+## 实机效果与喜鹊安装
+
+![Windows Kiro 1.7.61 简体中文实机图，已安装扩展和内嵌界面补丁](https://raw.githubusercontent.com/polang233/kiro-language-pack/main/docs/images/kiro-1761-models.jpg)
+
+[查看新建会话与内置智能体](https://github.com/polang233/kiro-language-pack/blob/main/docs/images/kiro-1761-chat.jpg) · Windows Kiro 1.7.61，语言包 1.4.0，已应用可选补丁。
+
+使用喜鹊（Magpie）的用户可以在插件页添加 `github:polang233/kiro-zh`，从侧栏打开[Kiro 中文](https://github.com/polang233/kiro-zh)，选择语言并预览。确认版本、路径和文件清单后，完全退出 Kiro 再应用。插件当前适配 1.7.61，其他版本请先查看兼容说明。
+
 ## 选择安装方式
 
 - **只装扩展**可以翻译菜单、会话列表、设置、规格和指引等界面。安装步骤见下方「扩展安装」。
