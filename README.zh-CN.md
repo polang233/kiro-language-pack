@@ -33,7 +33,7 @@ Kiro IDE 语言包，支持简体中文、繁體中文、日本語和 한국어�
 
 [查看新建会话与内置智能体](https://github.com/polang233/kiro-language-pack/blob/main/docs/images/kiro-1761-chat.jpg) · Windows Kiro 1.7.61，语言包 1.4.0，已应用可选补丁。
 
-使用喜鹊（Magpie）的用户可以在插件页添加 `github:polang233/kiro-zh`，从侧栏打开[Kiro 中文](https://github.com/polang233/kiro-zh)，选择语言并预览。确认版本、路径和文件清单后，完全退出 Kiro 再应用。插件当前适配 1.7.61，其他版本请先查看兼容说明。
+使用喜鹊（Magpie）的用户可以在插件页添加 `github:polang233/kiro-zh`，从侧栏打开[Kiro 中文](https://github.com/polang233/kiro-zh)，选择语言并预览。确认版本、路径和文件清单后，完全退出 Kiro 再应用。喜鹊插件 0.1.1 支持 1.7.76 和 1.7.61，其他版本请先查看兼容说明。
 
 ## 选择安装方式
 
@@ -85,7 +85,7 @@ node bin/cli.mjs preview --locale=zh-tw
 
 扩展 id 保持 `polang233.kiro-language-pack`。也可用设置 `kiroLanguagePack.language` 选择 `auto`、`zh-cn`、`zh-tw`、`ja`、`ko` 或 `en`，切换后重启。仅安装扩展时，部分写死在程序里的英文需要命令行安装才能翻译。
 
-部分译文使用本地机器翻译辅助生成，欢迎通过 Issue 提供截图、操作路径和建议译法。当前译文对应 Kiro **1.7.61**（Code OSS 1.145.0）。新增或未覆盖的文案会显示英文。界面语言不影响 AI 回复语言，可通过 `.kiro/steering/language.md` 指定回复语言。
+部分译文使用本地机器翻译辅助生成，欢迎通过 Issue 提供截图、操作路径和建议译法。当前译文对应 Kiro **1.7.76**（Code OSS 1.145.0）。新增或未覆盖的文案会显示英文。界面语言不影响 AI 回复语言，可通过 `.kiro/steering/language.md` 指定回复语言。
 
 ## 开发与许可
 

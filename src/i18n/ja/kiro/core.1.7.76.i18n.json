@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/workbench/contrib/welcomeDialog/electron-browser/announcementArticle": {
+      "announcementMediaUnavailable": "メディアを利用できません: {0}",
+      "announcementResources": "関連リソース",
+      "approveForMeDefault": "代理承認を既定で有効にする",
+      "approveForMeDefaultHelper": "すべてのワークスペースの新しいチャットに適用されます。コマンド パレットからも変更できます。",
+      "approveForMeFailed": "代理承認の設定を更新できませんでした。もう一度お試しください。",
+      "approveForMeManaged": "代理承認は組織によって管理されています。",
+      "checkingAvailability": "利用できるか確認中…",
+      "disableFailed": "ワークフローを無効にできませんでした。もう一度お試しください。",
+      "enableFailed": "ワークフローを有効にできませんでした。もう一度お試しください。",
+      "feedbackFailed": "フィードバック フォームを開けませんでした。もう一度お試しください。",
+      "giveFeedback": "フィードバックを送信",
+      "managed": "ワークフローは組織によって管理されています。",
+      "memoryLabel": "メモリ設定",
+      "memoryManaged": "メモリは組織によって管理されています。",
+      "memoryUpdateFailed": "メモリを更新できませんでした。もう一度お試しください。",
+      "notEligible": "このビルドまたはユーザーではワークフローを利用できません。",
+      "resourceFailed": "リソースを開けませんでした。もう一度お試しください。",
+      "retryWorkflows": "利用できるか再確認",
+      "unavailable": "ワークフローを利用できるか確認できませんでした。",
+      "workflowsDisabled": "ワークフロー：無効",
+      "workflowsEnabled": "ワークフロー：有効",
+      "workflowsFeedbackPrompt": "ワークフローの改善にご協力ください。 ",
+      "workflowsHelper": "ワークフローは長時間実行され、追加のクレジットを消費する場合があります。新しいセッションに適用されます。オフにするとエージェントは新しいワークフローを開始しませんが、既存の実行やレシピは引き続き利用できます。「設定 → 拡張機能 → Kiro」でいつでも変更できます。",
+      "workflowsSwitch": "ワークフロー"
+    }
+  }
+}

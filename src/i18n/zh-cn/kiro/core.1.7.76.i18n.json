@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/workbench/contrib/welcomeDialog/electron-browser/announcementArticle": {
+      "announcementMediaUnavailable": "媒体不可用：{0}",
+      "announcementResources": "相关资源",
+      "approveForMeDefault": "默认启用“代我批准”",
+      "approveForMeDefaultHelper": "适用于所有工作区中的新聊天。也可在命令面板中更改。",
+      "approveForMeFailed": "无法更新“代我批准”设置，请重试。",
+      "approveForMeManaged": "“代我批准”由你的组织管理。",
+      "checkingAvailability": "正在检查可用性…",
+      "disableFailed": "无法禁用工作流，请重试。",
+      "enableFailed": "无法启用工作流，请重试。",
+      "feedbackFailed": "无法打开反馈表单，请重试。",
+      "giveFeedback": "提供反馈",
+      "managed": "工作流由你的组织管理。",
+      "memoryLabel": "记忆设置",
+      "memoryManaged": "记忆由你的组织管理。",
+      "memoryUpdateFailed": "无法更新记忆，请重试。",
+      "notEligible": "此版本或当前用户无法使用工作流。",
+      "resourceFailed": "无法打开资源，请重试。",
+      "retryWorkflows": "重新检查可用性",
+      "unavailable": "无法确认工作流是否可用。",
+      "workflowsDisabled": "工作流：已禁用",
+      "workflowsEnabled": "工作流：已启用",
+      "workflowsFeedbackPrompt": "帮助我们改进工作流。 ",
+      "workflowsHelper": "工作流可能运行较长时间，并消耗额外额度。此设置适用于新会话。关闭后，智能体不会启动新工作流，已有的运行记录和配方仍可使用。可随时在“设置 → 扩展 → Kiro”中更改。",
+      "workflowsSwitch": "工作流"
+    }
+  }
+}

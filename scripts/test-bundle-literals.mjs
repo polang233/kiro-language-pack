@@ -47,9 +47,28 @@ test('short button text changes only at checked display positions', () => {
   assert.throws(() => patch(src, { Allow: label }), /Invalid/);
 });
 
+test('session message counts keep the failure, attention and pending priorities', () => {
+  const input = '\x60Session messages (\${p.length})\${b?\x60 · \${b} failed\x60:y?" · needs attention":k?" · sending":""}\x60';
+  const file = 'packages/kiro-ui-agent-chat/dist/assets/sample.js';
+  for (const {id} of loadConfig().locales.filter(l => l.enabled)) {
+    const {display} = readJson(p('src', 'i18n', id, 'patch', 'kiro.kiroAgent.json'));
+    const result = translateDisplayFields(file, input, display, {}, []);
+    assert.notEqual(result, input);
+    const render = new Function('p', 'b', 'y', 'k', 'return ' + result);
+    const prefix = display['Session messages ({0})'].replace('{0}', '3');
+    assert.equal(render([1,2,3], 0, false, false), prefix);
+    assert.equal(render([1,2,3], 2, true, true), prefix + ' · ' + display['{0} failed'].replace('{0}', '2'));
+    assert.equal(render([1,2,3], 0, true, true), prefix + ' · ' + display['needs attention']);
+    assert.equal(render([1,2,3], 0, false, true), prefix + ' · ' + display.sending);
+  }
+});
+
 test('every indexed UI node has a translation in every enabled locale', () => {
   const index = readJson(p('src', 'i18n', 'bundle-index.json'));
   const cfg = loadConfig();
+  const prior = readJson(p('src', 'i18n', 'bundle-index-1.7.61.json'));
+  assert.equal(prior.kiroVersion, '1.7.61');
+  for (const key of prior.keys) assert.ok(index.keys.includes(key), key);
   assert.ok(cfg.target.verifiedKiroVersions.includes(index.kiroVersion));
   const used = new Set();
   for (const [name, entry] of Object.entries(index.bundles)) {

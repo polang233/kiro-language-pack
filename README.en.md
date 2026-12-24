@@ -31,7 +31,7 @@ Search for **Kiro Language Pack** by **polang233** in Kiro. The optional CLI pat
 
 [New session](https://github.com/polang233/kiro-language-pack/blob/main/docs/images/kiro-1761-chat.jpg) · Kiro IDE 1.7.61 with Language Pack 1.4.0 and the optional patch.
 
-In Magpie, add `github:polang233/kiro-zh` to manage translations from the [Kiro sidebar plugin](https://github.com/polang233/kiro-zh). Preview the file list and quit Kiro before applying changes. This plugin build targets Kiro 1.7.61.
+In Magpie, add `github:polang233/kiro-zh` to manage translations from the [Kiro sidebar plugin](https://github.com/polang233/kiro-zh). Preview the file list and quit Kiro before applying changes. Magpie plugin 0.1.1 supports Kiro 1.7.76 and 1.7.61.
 
 ## Command-line installation
 
@@ -79,7 +79,7 @@ The extension id remains `polang233.kiro-language-pack`. The setting `kiroLangua
 
 The optional CLI patch also translates parts of chat, hooks, reviews, memory and workflows. It edits app files. Run `preview` first and rerun the installer when changing languages. Indexed UI text is skipped when a script does not match. Some new translations are machine-assisted. Feedback on wording is welcome.
 
-The translations target Kiro **1.7.61** (Code OSS 1.145.0). New or untranslated text stays in English. UI language does not change AI reply language; use a steering file such as `.kiro/steering/language.md` for that.
+The translations target Kiro **1.7.76** (Code OSS 1.145.0). New or untranslated text stays in English. UI language does not change AI reply language; use a steering file such as `.kiro/steering/language.md` for that.
 
 ## Development and license
 

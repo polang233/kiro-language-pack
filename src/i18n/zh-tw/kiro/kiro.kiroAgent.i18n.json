@@ -384,7 +384,8 @@
       "KiroAgent.command.mcp.installFromReview": "安裝 MCP 伺服器",
       "KiroAgent.viewsContainers.codeReview": "Kiro 程式碼審查 · 預覽",
       "KiroAgent.viewsContainers.codeReview.marketplace": "Kiro 程式碼審查",
-      "KiroAgent.views.codeReviews": "Kiro 程式碼審查 · 預覽"
+      "KiroAgent.views.codeReviews": "Kiro 程式碼審查 · 預覽",
+      "KiroAgent.settings.compaction.autoCompactionThreshold.description": "觸發自動壓縮的上下文視窗使用率（0–80%）。留空或設為 null 時，使用智慧體所用模型的預設值。明確指定的值會覆寫預設值，包括實驗性預設值。設為 0 不會停用壓縮。變更只會套用至新建或重新開啟的工作階段，不影響目前執行中的工作階段。"
     },
     "bundle": {}
   }

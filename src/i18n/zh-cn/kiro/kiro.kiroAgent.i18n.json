@@ -384,7 +384,8 @@
       "KiroAgent.command.mcp.installFromReview": "安装 MCP 服务器",
       "KiroAgent.viewsContainers.codeReview": "Kiro 代码审查 · 预览",
       "KiroAgent.viewsContainers.codeReview.marketplace": "Kiro 代码审查",
-      "KiroAgent.views.codeReviews": "Kiro 代码审查 · 预览"
+      "KiroAgent.views.codeReviews": "Kiro 代码审查 · 预览",
+      "KiroAgent.settings.compaction.autoCompactionThreshold.description": "触发自动压缩的上下文窗口使用率（0–80%）。留空或设为 null 时，使用智能体所用模型的默认值。显式设置会覆盖默认值，包括实验性默认值。设为 0 不会禁用压缩。更改仅在新建或重新打开会话时生效，不影响当前运行的会话。"
     },
     "bundle": {}
   }

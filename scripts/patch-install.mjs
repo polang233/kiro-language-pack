@@ -319,7 +319,8 @@ const localeId = locale.id;
 
 const patchFile = patchDataFile(localeId);
 const patch = readJson(patchFile);
-const bundleIndex = readJson(p('src', 'i18n', 'bundle-index.json'), null);
+const indexFile = info.kiroVersion === '1.7.61' ? 'bundle-index-1.7.61.json' : 'bundle-index.json';
+const bundleIndex = readJson(p('src', 'i18n', indexFile), null);
 
 /**
  * `--no-x` and `--x=false` are the same request. Parsing stores them under different

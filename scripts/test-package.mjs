@@ -111,6 +111,8 @@ try {
   assert.deepEqual(extension.contributes.localizations.map((item) => item.languageId).sort(), ['ja', 'ko', 'zh-cn', 'zh-tw']);
   assert.deepEqual(readJson(path.join(installed, 'src', 'i18n', 'bundle-index.json')),
     readJson(p('src', 'i18n', 'bundle-index.json')));
+  assert.deepEqual(readJson(path.join(installed, 'src', 'i18n', 'bundle-index-1.7.61.json')),
+    readJson(p('src', 'i18n', 'bundle-index-1.7.61.json')));
   for (const locale of extension.contributes.localizations) {
     const id = locale.languageId;
     const nls = JSON.parse(zipEntry(fs.readFileSync(asset), 'extension/package.nls.' + id + '.json'));

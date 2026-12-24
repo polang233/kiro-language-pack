@@ -24,6 +24,9 @@ const nameOf = node => node?.name ?? node?.value;
 // Keep the allowlist local to the matching UI modules. Never translate the
 // "New Session" sentinel in the extension's storage or comparison code.
 const composer = new Set([
+  "Kiro couldn't open this session. It may have been deleted or be temporarily unavailable.",
+  'Received session message', 'Sent session message', 'Received from',
+  'Delivery was not confirmed for every recipient.',
   'Select Model', 'Select agent', 'No models match', 'This model has no effort settings.',
   'Sets deliberation level. Higher levels help with complex tasks, but impacts time and credits.',
   'Supports effort levels', 'Ask a question or describe a task...', "Message this step's agent",
@@ -32,6 +35,8 @@ const composer = new Set([
   'Compacting the conversation. You can send a message when it finishes.'
 ]);
 const statusLabels = new Set([
+  'App-only tools', "Only this server's app views can call this tool. It is hidden from the agent.",
+  'Kiro starts this MCP server after you trust this workspace.',
   '$(feedback) Give Feedback', 'Give Feedback', '$(shield) Sandbox: Off',
   '$(shield) Sandbox: Active', '$(warning) Sandbox: Unavailable', '$(warning) Sandbox: Error',
   'network open', 'MCP off', 'Open account dashboard', 'Usage Meter'
@@ -41,6 +46,9 @@ function extraLabel(ancestors, file, s, text, start) {
   const prop = parent.type === 'Property' && nameOf(parent.key);
   if (prop === 'artifacts' && s === 'Artifacts' || prop === 'workflows' && s === 'Workflows') return true;
   if (file === 'dist/extension.js') {
+    if ((prop === 'name' || prop === 'description') &&
+        ['messaging', 'awareness', 'cloud', 'local', 'conductor'].includes(nameOf(ancestors.at(-4)?.key)) &&
+        text.slice(start, start + 740).includes('"sessionToolConfigOption"')) return true;
     if (statusLabels.has(s)) return true;
     return s === 'just now' && text.slice(start, start + 135).includes('"formatTimeAgo"');
   }
@@ -114,7 +122,8 @@ for (const file of files.sort()) {
     const field = displayField(ancestors, extension);
     const description = !extension && field === 'description'
       && /^(Kiro (reviews|also reviews|fixes|handles|uses|will attempt)|Use (existing )?memories|Don't use memories|Summarize the conversation|Copy this conversation)/.test(s);
-    if (!Object.hasOwn(legacy, s) && !description && !messages.has(field) && !labels.has(field)
+    const sessionToggle = s === 'session messages' && nameOf(ancestors.at(-2)?.key) === 'toggleLabel';
+    if (!sessionToggle && !Object.hasOwn(legacy, s) && !description && !messages.has(field) && !labels.has(field)
         && !extraLabel(ancestors, relative, s, text, node.start)) return;
     if (/^[a-z0-9._:/-]+$/.test(s) && field !== 'children') return;
     if (/^(Kiro|MCP|AWS|IDE|GitHub|JSON|PDF|Markdown|URL|CLI|API|HTTP|SSH|VPC|Ctrl|Shift|Tab|Esc|Enter|Alt|Space|Cmd|ms|px)$/.test(s.trim())) return;

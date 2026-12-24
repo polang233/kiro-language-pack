@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/workbench/contrib/welcomeDialog/electron-browser/announcementArticle": {
+      "announcementMediaUnavailable": "미디어를 사용할 수 없습니다: {0}",
+      "announcementResources": "관련 리소스",
+      "approveForMeDefault": "기본적으로 대신 승인 사용",
+      "approveForMeDefaultHelper": "모든 작업 영역의 새 채팅에 적용됩니다. 명령 팔레트에서도 변경할 수 있습니다.",
+      "approveForMeFailed": "대신 승인 설정을 업데이트할 수 없습니다. 다시 시도하세요.",
+      "approveForMeManaged": "대신 승인 설정은 조직에서 관리합니다.",
+      "checkingAvailability": "사용 가능 여부 확인 중…",
+      "disableFailed": "워크플로를 끌 수 없습니다. 다시 시도하세요.",
+      "enableFailed": "워크플로를 켤 수 없습니다. 다시 시도하세요.",
+      "feedbackFailed": "피드백 양식을 열 수 없습니다. 다시 시도하세요.",
+      "giveFeedback": "피드백 보내기",
+      "managed": "워크플로는 조직에서 관리합니다.",
+      "memoryLabel": "메모리 설정",
+      "memoryManaged": "메모리는 조직에서 관리합니다.",
+      "memoryUpdateFailed": "메모리를 업데이트할 수 없습니다. 다시 시도하세요.",
+      "notEligible": "이 빌드 또는 현재 사용자는 워크플로를 사용할 수 없습니다.",
+      "resourceFailed": "리소스를 열 수 없습니다. 다시 시도하세요.",
+      "retryWorkflows": "사용 가능 여부 다시 확인",
+      "unavailable": "워크플로 사용 가능 여부를 확인할 수 없습니다.",
+      "workflowsDisabled": "워크플로: 꺼짐",
+      "workflowsEnabled": "워크플로: 켜짐",
+      "workflowsFeedbackPrompt": "워크플로 개선에 도움을 주세요. ",
+      "workflowsHelper": "워크플로가 오래 실행되고 크레딧을 추가로 사용할 수 있습니다. 이 설정은 새 세션에 적용됩니다. 끄면 에이전트가 새 워크플로를 시작하지 않지만 기존 실행 및 레시피는 계속 사용할 수 있습니다. 설정 → 확장 → Kiro에서 언제든지 변경할 수 있습니다.",
+      "workflowsSwitch": "워크플로"
+    }
+  }
+}

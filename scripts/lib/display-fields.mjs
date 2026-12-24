@@ -23,6 +23,13 @@ export function displayTitle(value, fallback) {
   return !value || value === 'New Session' ? fallback : value;
 }
 
+export function messageHeading(total, failed, attention, sending, formats) {
+  const title = formats[0].replace('{0}', String(total));
+  const status = failed ? formats[1].replace('{0}', String(failed))
+    : attention ? formats[2] : sending ? formats[3] : '';
+  return status ? title + ' · ' + status : title;
+}
+
 export function translateDisplayFields(file, text, labels, ui, changes) {
   const literal = JSON.stringify;
   const label = key => {
@@ -57,6 +64,12 @@ export function translateDisplayFields(file, text, labels, ui, changes) {
       'New Session', (_, prefix, variable) =>
         prefix + '(' + displayTitle.toString() + ')(' + variable + ',' + literal(ui['New Session']) + ')');
   } else if (/\/kiro-ui-(?:agent-chat|session-details)\/dist\/assets\//.test(file)) {
+    // Match only the complete heading, preserving the original status precedence.
+    transform(/\x60Session messages \(\$\{([\w$]+\.length)\}\)\$\{([\w$]+)\?\x60 · \$\{\2\} failed\x60:([\w$]+)\?" · needs attention":([\w$]+)\?" · sending":""\}\x60/g,
+      'Session messages ({0})', (_, total, failed, attention, sending) => {
+        const formats = ['Session messages ({0})', '{0} failed', 'needs attention', 'sending'].map(label);
+        return '(' + messageHeading.toString() + ')(' + [total, failed, attention, sending, literal(formats)].join(',') + ')';
+      });
     transform(/(className:"kiro-model-panel-option-description",children:)([\w$]+)(?=[,}])/g,
       'Experimental preview of {0}', (_, prefix, variable) =>
         prefix + '(' + modelDescription.toString() + ')(' + variable + ',' +

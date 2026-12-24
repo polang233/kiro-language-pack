@@ -1,6 +1,6 @@
 {
   "name": "@polang233/kiro-language-pack",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Kiro IDE 简繁中文、日语、韩语语言包 · 日本語・한국어 · 安装、预览与恢复。",
   "type": "module",
   "license": "MIT",
@@ -61,6 +61,7 @@
     "src/i18n/ja/patch/kiro.kiroAgent.json",
     "src/i18n/ko/patch/kiro.kiroAgent.json",
     "src/i18n/bundle-index.json",
+    "src/i18n/bundle-index-1.7.61.json",
     "assets/language-pack.vsix",
     "config.json",
     "LICENSE",

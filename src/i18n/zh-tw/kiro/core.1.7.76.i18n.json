@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "contents": {
+    "vs/workbench/contrib/welcomeDialog/electron-browser/announcementArticle": {
+      "announcementMediaUnavailable": "媒體無法使用：{0}",
+      "announcementResources": "相關資源",
+      "approveForMeDefault": "預設啟用「代我核准」",
+      "approveForMeDefaultHelper": "套用至所有工作區中的新聊天。也可在命令選擇區中變更。",
+      "approveForMeFailed": "無法更新「代我核准」設定，請再試一次。",
+      "approveForMeManaged": "「代我核准」由你的組織管理。",
+      "checkingAvailability": "正在檢查可用性…",
+      "disableFailed": "無法停用工作流程，請再試一次。",
+      "enableFailed": "無法啟用工作流程，請再試一次。",
+      "feedbackFailed": "無法開啟意見回饋表單，請再試一次。",
+      "giveFeedback": "提供意見",
+      "managed": "工作流程由你的組織管理。",
+      "memoryLabel": "記憶設定",
+      "memoryManaged": "記憶由你的組織管理。",
+      "memoryUpdateFailed": "無法更新記憶，請再試一次。",
+      "notEligible": "此版本或目前的使用者無法使用工作流程。",
+      "resourceFailed": "無法開啟資源，請再試一次。",
+      "retryWorkflows": "重新檢查可用性",
+      "unavailable": "無法確認工作流程是否可用。",
+      "workflowsDisabled": "工作流程：已停用",
+      "workflowsEnabled": "工作流程：已啟用",
+      "workflowsFeedbackPrompt": "協助我們改善工作流程。 ",
+      "workflowsHelper": "工作流程可能執行較長時間，並耗用額外額度。此設定套用至新工作階段。關閉後，智慧體不會啟動新的工作流程，現有的執行記錄和配方仍可使用。可隨時在「設定 → 擴充功能 → Kiro」中變更。",
+      "workflowsSwitch": "工作流程"
+    }
+  }
+}

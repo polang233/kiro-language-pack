@@ -279,7 +279,8 @@
       "KiroAgent.command.mcp.installFromReview": "MCPサーバーをインストールする",
       "KiroAgent.viewsContainers.codeReview": "Kiro レビュアー · プレビュー",
       "KiroAgent.viewsContainers.codeReview.marketplace": "Kiro レビュアー",
-      "KiroAgent.views.codeReviews": "Kiro レビュアー · プレビュー"
+      "KiroAgent.views.codeReviews": "Kiro レビュアー · プレビュー",
+      "KiroAgent.settings.compaction.autoCompactionThreshold.description": "自動圧縮を開始するコンテキスト ウィンドウの使用率（0～80%）。未設定または null の場合は、エージェントが使用するモデルの既定値が適用されます。値を指定すると、試験的な既定値を含む既定値が上書きされます。0 に設定しても圧縮は無効になりません。変更は新規または開き直したセッションに適用され、実行中のセッションには影響しません。"
     },
     "bundle": {}
   }
