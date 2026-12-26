@@ -31,7 +31,7 @@ Search for **Kiro Language Pack** by **polang233** in Kiro. The optional CLI pat
 
 [New session](https://github.com/polang233/kiro-language-pack/blob/main/docs/images/kiro-1761-chat.jpg) · Kiro IDE 1.7.61 with Language Pack 1.4.0 and the optional patch.
 
-In Magpie, add `github:polang233/kiro-zh` to manage translations from the [Kiro sidebar plugin](https://github.com/polang233/kiro-zh). Preview the file list and quit Kiro before applying changes. Magpie plugin 0.1.1 supports Kiro 1.7.76 and 1.7.61.
+In Magpie, add `github:polang233/kiro-language-pack` to manage translations from the [Kiro sidebar plugin](https://github.com/polang233/kiro-language-pack/tree/main/integrations/magpie). Preview the file list and quit Kiro before applying changes. Magpie plugin 1.4.1 supports Kiro 1.7.76 and 1.7.61.
 
 ## Command-line installation
 

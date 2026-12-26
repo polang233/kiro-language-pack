@@ -23,7 +23,7 @@
     "gap": "node scripts/gap.mjs",
     "check-upgrade": "node scripts/check-upgrade.mjs",
     "patch": "node scripts/patch-install.mjs",
-    "test": "node scripts/test-extension.mjs && node --test scripts/test-cli.mjs scripts/test-upgrade.mjs scripts/test-manifest-patch.mjs scripts/test-bundle-literals.mjs scripts/test-install-maintenance.mjs && node scripts/test-patch.mjs",
+    "test": "node scripts/test-extension.mjs && node --test integrations/magpie/test/controller.test.mjs scripts/test-cli.mjs scripts/test-upgrade.mjs scripts/test-manifest-patch.mjs scripts/test-bundle-literals.mjs scripts/test-install-maintenance.mjs && node scripts/test-patch.mjs",
     "sync": "node scripts/sync-upstream.mjs",
     "build": "node scripts/build.mjs",
     "coverage": "node scripts/coverage.mjs",
@@ -38,7 +38,8 @@
     "test:cli": "node --test scripts/test-cli.mjs",
     "test:package": "node scripts/test-package.mjs",
     "test:upgrade": "node --test scripts/test-upgrade.mjs",
-    "test:published": "node scripts/test-package.mjs --published"
+    "test:published": "node scripts/test-package.mjs --published",
+    "package:magpie": "python scripts/package-magpie.py"
   },
   "devDependencies": {
     "@vscode/vsce": "3.2.1",
@@ -65,7 +66,10 @@
     "assets/language-pack.vsix",
     "config.json",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "integrations/magpie/plugin.mjs",
+    "integrations/magpie/service.mjs",
+    "integrations/magpie/page/"
   ],
   "publishConfig": {
     "access": "public",
@@ -84,5 +88,23 @@
     "korean",
     "日本語",
     "한국어"
-  ]
+  ],
+  "main": "./integrations/magpie/plugin.mjs",
+  "magpie": {
+    "name": "Kiro 中文",
+    "summary": {
+      "zh": "检查 Kiro 版本，预览界面翻译，安装或还原本地补丁。",
+      "en": "Preview and apply Kiro language packs and restore original application files."
+    },
+    "page": {
+      "title": "Kiro 中文",
+      "file": "integrations/magpie/page/index.html",
+      "icon": "integrations/magpie/page/icon.png",
+      "service": {
+        "port": 33885,
+        "option": "port"
+      }
+    },
+    "permissions": []
+  }
 }

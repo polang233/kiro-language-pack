@@ -44,6 +44,9 @@ jobs:
       - name: Build VSIX and npm tarball
         run: npm run package:npm
 
+      - name: Build Magpie ZIP from the tested tarball
+        run: npm run package:magpie
+
       - name: Validate generated manifests
         run: node scripts/validate-dist.mjs
 
@@ -53,5 +56,6 @@ jobs:
           path: |
             dist/*.vsix
             dist/*.tgz
+            dist/kiro-zh-*.zip
           if-no-files-found: error
           retention-days: 14

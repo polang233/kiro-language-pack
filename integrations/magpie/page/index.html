@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="kiro-key" content="__PAGE_KEY__">
+  <title>Kiro 中文</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="identity">
+      <img class="mascot" src="./icon.png" width="128" height="128" alt="">
+      <div>
+        <h1>Kiro 中文</h1>
+        <p id="version" class="muted"></p>
+      </div>
+      <nav class="project-links" aria-label="项目和作者">
+        <a data-link="repository" href="https://github.com/polang233/kiro-language-pack" target="_blank" rel="noopener noreferrer">
+          <svg width="24" height="24" viewBox="-2 -2 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M6.766 11.695C4.703 11.437 3.25 9.904 3.25 7.92c0-.806.281-1.677.75-2.258-.203-.532-.172-1.662.062-2.129.626-.081 1.469.258 1.969.726.594-.194 1.219-.291 1.985-.291.765 0 1.39.097 1.953.274.484-.451 1.343-.79 1.969-.709.218.435.25 1.564.046 2.113.5.613.766 1.436.766 2.274 0 1.984-1.453 3.485-3.547 3.759.531.355.891 1.129.891 2.016v1.678c0 .484.39.758.859.564C13.781 14.824 16 11.905 16 8.291 16 3.726 12.406 0 7.984 0 3.562 0 0 3.726 0 8.291c0 3.581 2.203 6.55 5.172 7.663A.595.595 0 0 0 6 15.389v-1.291c-.219.097-.5.162-.75.162-1.031 0-1.641-.581-2.078-1.662-.172-.435-.36-.693-.719-.742-.187-.016-.25-.097-.25-.193 0-.194.313-.339.625-.339.453 0 .844.29 1.25.887.313.468.641.678 1.031.678.391 0 .641-.146 1-.516.266-.275.469-.517.657-.678Z"/>
+      </svg>
+          <span>kiro-language-pack</span>
+        </a>
+        <a data-link="author" href="https://github.com/polang233" target="_blank" rel="noopener noreferrer">
+          <img src="./author-avatar.jpg" alt="" width="24" height="24">
+          <span>看看他还做了什么</span>
+        </a>
+        <p id="link-status" class="muted" role="status" hidden></p>
+      </nav>
+    </header>
+
+    <div class="content">
+      <div id="panel" hidden>
+        <div class="tabs" role="tablist" aria-label="插件功能">
+          <button role="tab" aria-selected="true" id="settings-tab" aria-controls="settings-panel">语言设置</button>
+          <button role="tab" aria-selected="false" id="maintenance-tab" aria-controls="maintenance-panel" tabindex="-1">资源维护</button>
+        </div>
+
+        <section id="settings-panel" role="tabpanel" aria-labelledby="settings-tab">
+          <p class="description">为 Kiro 的编辑器、会话和设置切换显示语言。安装时还会翻译聊天输入框、模型选择器和沙盒状态，不影响 AI 的回复语言。</p>
+          <label class="field" for="locale">界面语言
+            <select id="locale">
+              <option value="zh-cn">简体中文</option>
+              <option value="zh-tw">繁體中文</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+            </select>
+          </label>
+          <div class="samples" aria-live="polite">
+            <div><span>New Session</span><strong id="session"></strong></div>
+            <div><span>Select Model</span><strong id="model"></strong></div>
+            <div><span>Sandbox: Off</span><strong id="sandbox"></strong></div>
+          </div>
+          <p class="stage" id="stage"></p>
+          <details id="filelist" hidden><summary id="summary"></summary><ul id="files"></ul></details>
+          <div class="actions">
+            <button id="preview" class="primary">预览改动</button>
+            <button id="apply" class="primary" hidden>应用语言包</button>
+          </div>
+          <p id="hint" class="muted"></p>
+        </section>
+
+        <section id="maintenance-panel" role="tabpanel" aria-labelledby="maintenance-tab" hidden>
+          <dl>
+            <dt>Kiro 版本</dt><dd id="client"></dd>
+            <dt>语言包版本</dt><dd id="pack"></dd>
+            <dt>当前补丁</dt><dd id="active"></dd>
+            <dt>原版备份</dt><dd id="backup"></dd>
+            <dt>程序目录</dt><dd id="dir"></dd>
+          </dl>
+          <div class="actions">
+            <button id="reload">刷新状态</button>
+            <button id="restore" hidden>还原程序文件</button>
+          </div>
+          <p class="muted" id="restore-hint">还原前请完全退出 Kiro。还原只恢复有备份的程序文件，扩展和显示语言会保留。</p>
+        </section>
+      </div>
+      <p id="notice" class="stage" role="status" aria-live="polite">正在连接插件…</p>
+      <button id="retry" hidden>重新连接</button>
+    </div>
+  </main>
+  <dialog id="confirm" aria-labelledby="heading" aria-describedby="explain">
+    <h2 id="heading"></h2><p id="explain"></p>
+    <div class="actions"><button id="cancel" autofocus>取消</button><button class="primary" id="accept">确认</button></div>
+  </dialog>
+</body>
+</html>

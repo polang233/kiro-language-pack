@@ -86,7 +86,8 @@ export async function runCli(product, args = process.argv.slice(2)) {
       console.log(`语言：${config.locales.find(l => l.id === locale).localizedLanguageName}${detected === null ? '' : `（系统 ${detected}）`}。可用 --locale=zh-cn|zh-tw|ja|ko 更改。`);
       flags.push(`--locale=${locale}`);
       if (command === 'install') {
-        const vsix = [p('assets', 'language-pack.vsix'), p('dist', `${config.namePrefix}-${config.version}.vsix`)]
+        const vsix = [p('assets', 'language-pack.vsix'), p('dist', `${config.namePrefix}-${config.version}.vsix`),
+          p('integrations', 'magpie', 'language-pack.vsix')]
           .find((file) => fs.existsSync(file));
         if (!vsix) throw new Error('包内缺少语言扩展。源码运行前请执行 npm run package:npm。');
         flags.push(`--vsix=${vsix}`);

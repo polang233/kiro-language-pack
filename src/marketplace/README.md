@@ -57,7 +57,7 @@ npx @polang233/kiro-language-pack@latest
 
 [查看新建会话与内置智能体](https://github.com/polang233/kiro-language-pack/blob/main/docs/images/kiro-1761-chat.jpg) · Windows Kiro 1.7.61，语言包 1.4.0，已应用可选补丁。
 
-使用喜鹊（Magpie）的用户可以在插件页添加 `github:polang233/kiro-zh`，从侧栏打开[Kiro 中文](https://github.com/polang233/kiro-zh)，选择语言并预览。确认版本、路径和文件清单后，完全退出 Kiro 再应用。喜鹊插件 0.1.1 支持 1.7.76 和 1.7.61，其他版本请先查看兼容说明。
+使用喜鹊（Magpie）的用户可以在插件页添加 `github:polang233/kiro-language-pack`，从侧栏打开[Kiro 中文](https://github.com/polang233/kiro-language-pack/tree/main/integrations/magpie)，选择语言并预览。确认版本、路径和文件清单后，完全退出 Kiro 再应用。喜鹊插件 1.4.1 支持 1.7.76 和 1.7.61，其他版本请先查看兼容说明。
 
 ## 日本語・한국어
 

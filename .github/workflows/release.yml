@@ -70,6 +70,9 @@ jobs:
       - name: Build VSIX and validate the npm tarball
         run: npm run package:npm
 
+      - name: Build Magpie ZIP from the tested tarball
+        run: npm run package:magpie
+
       - name: Validate generated manifests
         run: node scripts/validate-dist.mjs
 
@@ -87,6 +90,7 @@ jobs:
           path: |
             ${{ steps.artifacts.outputs.vsix }}
             ${{ steps.artifacts.outputs.tgz }}
+            dist/kiro-zh-*.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -97,6 +101,7 @@ jobs:
           files: |
             ${{ steps.artifacts.outputs.vsix }}
             ${{ steps.artifacts.outputs.tgz }}
+            dist/kiro-zh-*.zip
           fail_on_unmatched_files: true
           generate_release_notes: true
 
