@@ -10,7 +10,7 @@
 > README 与 docs 为准**，忽略下文里已推翻的旧结论。
 
 > 状态快照：流水线与 zh-cn 译文已完成并本地跑通；首个 locale `zh-cn`；单扩展多语言形态，
-> `config.json` 已预置 13 种语言；勘查环境 Kiro 1.0.228 @ `F:\AI\Kiro`；记录止于 2026-07-27。
+> `config.json` 已预置 13 种语言；勘查环境 Kiro 1.0.228 @ `<Kiro 安装目录>`；记录止于 2026-07-27。
 
 > **重要修正（见 §9）**：本文档 §2.5、§3、§4.1 最初把 Settings 面板和会话列表判为
 > 「webview 不可达」，这个结论是**错的**。它们是 Kiro 加进 Code OSS 内核的 NLS 模块，完全可译。
@@ -36,7 +36,7 @@ Kiro 只有英文界面，且没有切换自有面板语言的入口。编辑器
 
 | 项 | 值 | 来源 |
 | --- | --- | --- |
-| 安装目录 | `F:\AI\Kiro` | — |
+| 安装目录 | `<Kiro 安装目录>` | — |
 | Kiro 版本 | `1.0.228` | `resources/app/product.json` |
 | 内核 Code OSS 版本 | **`1.107.1`** | `product.json` → `vsCodeVersion` |
 | commit | `97cab79aeeb45a5c409d0017055f8a43ca1598d2` | `product.json` |
@@ -269,7 +269,7 @@ tr: [开始调试](命令: javascript-walkthrough.commands.debugJsFile)   ← �
 - [microsoft/vscode-loc](https://github.com/microsoft/vscode-loc) · [LICENSE (MIT)](https://github.com/Microsoft/vscode-loc/blob/main/LICENSE.md)
 - [`extHostLocalizationService.ts`](https://github.com/microsoft/vscode/blob/main/src/vs/workbench/api/common/extHostLocalizationService.ts) — 内置扩展从语言包读取 l10n bundle 的实现
 - [Kiro Docs — Custom extension registry](https://kiro.dev/docs/editor/extension-registry/)
-- 本机勘查：`F:\AI\Kiro\resources\app\{package.json, product.json, out/, extensions/kiro.kiro-agent/}`、`C:\Users\Polang\.kiro\{argv.json, extensions/}`
+- 本机勘查：`<Kiro 安装目录>\resources\app\{package.json, product.json, out/, extensions/kiro.kiro-agent/}`、`%USERPROFILE%\.kiro\{argv.json, extensions/}`
 
 *外部资料内容均已改写以符合许可限制。*
 
@@ -569,7 +569,7 @@ contributors: polang233.kiro-language-pack, ms-ceintl.vscode-language-pack-zh-ha
 
 ### 11.7 补丁已实际应用并复核
 
-`npm run patch -- --apply` 已在本机执行（Kiro 1.0.228 @ `F:\AI\Kiro`），89 处替换、3 个文件。
+`npm run patch -- --apply` 已在本机执行（Kiro 1.0.228 @ `<Kiro 安装目录>`），89 处替换、3 个文件。
 应用后逐项复核：
 
 | 检查 | 结果 |

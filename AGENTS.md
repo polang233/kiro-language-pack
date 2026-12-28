@@ -47,13 +47,13 @@ Do not commit, tag, push, publish, register namespaces, change remote secrets, c
 | `VSCE_PAT` | Optional VS Marketplace credential |
 | npm | OIDC trusted publishing; no long-lived publish token |
 
-Never write or print tokens. Inspect secret names only. Do not commit `.cursor/` or local IDE state.
+Never write or print tokens. Inspect secret names only. Keep local IDE state out of Git. Only shared rules belong in `.cursor/rules/`.
 
 [release.yml](.github/workflows/release.yml) tests before sync/package and validates manifests; package:npm runs the full real-tarball fixture suite. GitHub Releases attach only the exact current-version VSIX and TGZ. Open VSX retries skip only after the public API confirms the exact namespace, name and version. npm tarball paths must start with `./` or be absolute; bare `dist/name.tgz` is parsed as a GitHub repository shorthand. Preserve existing Open VSX publishing behavior and secret handling.
 
 npm automation runs only when `vars.NPM_PUBLISH_ENABLED == 'true'` and the event is a tag push or manual `publish=true`. Manual `publish=false` must never publish to any registry, even when a tag is selected. The npm job uses Node 24, npm ≥11.5.1, `registry-url: https://registry.npmjs.org` and job-level `id-token: write`. Skip an existing version only after confirming the exact package/version; registry/network errors must fail.
 
-The user authorized initial npm publication and trusted publisher setup on 2026-10-25. The package is bound to GitHub owner `polang233`, repository `kiro-language-pack` and `release.yml`, with direct publish allowed; `NPM_PUBLISH_ENABLED` is `true`. Do not broaden permissions without explicit authorization. See [docs/npm.md](docs/npm.md).
+Confirm publication permissions and the trusted publisher configuration before each release. See [docs/npm.md](docs/npm.md).
 
 Store body: `src/marketplace/README.md`; title/description: `config.json` → `pack.displayName` / `pack.description`; search terms: `src/manifest.template.json` → `keywords`. Keep Chinese search terms visible.
 
